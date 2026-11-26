@@ -47,7 +47,8 @@ export default async function IndustryPage({ params }: Props) {
       </section>
 
       <section className="py-16 sm:py-20">
-        <Container className="grid gap-6 lg:grid-cols-2">
+        <Container className={`grid gap-6 ${ind.challenges.length ? "lg:grid-cols-2" : ""}`}>
+          {ind.challenges.length > 0 && (
           <div className="rounded-3xl border border-navy-100 p-8">
             <h2 className="text-2xl font-bold text-navy-900">Challenges we address</h2>
             <ul className="mt-6 space-y-4">
@@ -58,6 +59,7 @@ export default async function IndustryPage({ params }: Props) {
               ))}
             </ul>
           </div>
+          )}
           <div className="rounded-3xl bg-navy-900 p-8 text-white">
             <h2 className="text-2xl font-bold">How Britech helps</h2>
             <ul className="mt-6 space-y-4">

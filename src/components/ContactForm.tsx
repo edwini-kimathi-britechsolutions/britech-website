@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import { submitInquiry } from "@/app/(site)/contact/actions";
-import { INQUIRY_SERVICES } from "@/lib/data";
+import { INQUIRY_SERVICES, consents } from "@/lib/data";
 
 const input =
   "w-full rounded-lg border border-navy-200 bg-white px-4 py-3 text-navy-900 placeholder:text-navy-300 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15";
@@ -99,6 +100,31 @@ export default function ContactForm({
           placeholder="Tell us about your project…"
         />
       </label>
+      <fieldset className="space-y-3 rounded-xl border border-navy-100 bg-navy-50/50 p-5 sm:col-span-2">
+        <legend className="px-1 text-sm font-semibold text-navy-900">Privacy acknowledgement &amp; consent</legend>
+        {(
+          [
+            ["consent_privacy", consents.privacy, true],
+            ["consent_marketing", consents.marketing, false],
+            ["consent_media", consents.media, false],
+          ] as const
+        ).map(([name, c, required]) => (
+          <label key={name} className="flex items-start gap-3 text-sm leading-relaxed text-navy-600">
+            <input type="checkbox" name={name} required={required} className="mt-1 h-4 w-4 shrink-0 accent-brand-500" />
+            <span>
+              <span className="block font-semibold text-navy-900">{c.label}</span>
+              {c.text}
+            </span>
+          </label>
+        ))}
+        <p className="text-xs text-navy-500">
+          Read our{" "}
+          <Link href="/privacy" target="_blank" className="font-medium text-navy-900 underline underline-offset-2">
+            Privacy Policy
+          </Link>
+          .
+        </p>
+      </fieldset>
       <div className="sm:col-span-2">
         <button
           type="submit"

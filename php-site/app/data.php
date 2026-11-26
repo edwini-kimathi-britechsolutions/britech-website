@@ -9,8 +9,10 @@ return array (
     'name' => 'Britech Solutions',
     'legalName' => 'Britech Solutions Limited',
     'tagline' => 'Driven by Innovation. Powered by Technology',
-    'positioning' => 'One Britech. Three practices. Integrated solutions.',
-    'summary' => 'Integrated expertise for infrastructure, organizations and digital ecosystems.',
+    'positioning' => 'Integrated Expertise. Innovative Solutions. Sustainable Impact.',
+    'motto' => 'Technology. Engineering. Strategic Advisory.',
+    'slogan' => 'Innovating Solutions. Transforming Futures.',
+    'summary' => 'A multidisciplinary technology, engineering, and consulting firm headquartered in Arusha, Tanzania.',
     'address' => '3rd Floor, Ngorongoro Tourism Centre, Boma Road, Arusha, Tanzania',
     'email' => 'info@britechsolutions.co.tz',
     'phones' => 
@@ -30,24 +32,85 @@ return array (
   array (
     0 => 
     array (
-      'slug' => 'engineering',
-      'title' => 'Engineering Consultancy',
-      'icon' => 'Building2',
-      'short' => 'Multidisciplinary design and technical advisory across civil, structural, electrical, renewable energy, mechanical/HVAC, wet services, ICT infrastructure and project coordination.',
+      'slug' => 'digital',
+      'number' => '01',
+      'title' => 'Digital Transformation',
+      'icon' => 'Cpu',
+      'tagline' => 'Enabling smarter, more secure, and connected organisations.',
+      'short' => 'We design, develop, and implement digital solutions that help organisations modernise business processes, improve service delivery, strengthen data governance, and accelerate innovation.',
+      'intro' => 
+      array (
+        0 => 'We design, develop, and implement digital solutions that help organisations modernise business processes, improve service delivery, strengthen data governance, and accelerate innovation.',
+        1 => 'Our digital transformation practice combines software engineering, enterprise architecture, emerging technologies, and cybersecurity principles to deliver scalable, reliable, and user-centred digital ecosystems.',
+      ),
+      'capabilities' => 
+      array (
+        0 => 'Enterprise Software Development and Systems Integration',
+        1 => 'Digital Transformation Strategy and Technology Advisory',
+        2 => 'Artificial Intelligence and Intelligent Automation',
+        3 => 'Software-as-a-Service (SaaS) Product Development',
+        4 => 'Data Analytics, Business Intelligence, and Decision-Support Systems',
+        5 => 'Cybersecurity, Information Security, and Data Protection',
+        6 => 'Cloud Infrastructure and Digital Platforms',
+        7 => 'Mobile Applications and Workflow Automation',
+        8 => 'Digital Monitoring, Evaluation, and Institutional Management Systems',
+      ),
+      'closing' => 'Our approach extends beyond technology implementation to ensure that digital investments align with organisational priorities, user requirements, and long-term operational sustainability.',
     ),
     1 => 
     array (
-      'slug' => 'digital',
-      'title' => 'Digital Transformation & Technology',
-      'icon' => 'Cpu',
-      'short' => 'Enterprise software, web and mobile applications, ERP, systems integration, data and BI, GIS, cybersecurity, cloud infrastructure and AI-enabled transformation.',
+      'slug' => 'business',
+      'number' => '02',
+      'title' => 'Consulting & Advisory',
+      'icon' => 'Briefcase',
+      'tagline' => 'Delivering strategic insight and evidence-based solutions.',
+      'short' => 'We provide multidisciplinary consulting and advisory services that support organisations in addressing operational, institutional, financial, and development challenges.',
+      'intro' => 
+      array (
+        0 => 'We provide multidisciplinary consulting and advisory services that support organisations in addressing operational, institutional, financial, and development challenges.',
+        1 => 'Our consulting practice integrates rigorous analysis, sector expertise, stakeholder engagement, and practical implementation planning to support informed decision-making and measurable results.',
+      ),
+      'capabilities' => 
+      array (
+        0 => 'Strategic Planning and Organisational Development',
+        1 => 'Institutional Capacity Assessment and Strengthening',
+        2 => 'Project and Programme Management',
+        3 => 'Monitoring, Evaluation, Research, and Learning',
+        4 => 'Feasibility Studies and Investment Planning',
+        5 => 'Financial Analysis, Business Planning, and Resource Mobilisation',
+        6 => 'Market Research, Trade Intelligence, and Competitiveness Analysis',
+        7 => 'Policy Analysis and Institutional Advisory',
+        8 => 'Business Process Improvement and Operational Excellence',
+        9 => 'Training, Knowledge Transfer, and Capacity Development',
+      ),
+      'closing' => 'We work collaboratively with clients to develop context-sensitive strategies and practical recommendations that can be translated into effective institutional and operational improvements.',
     ),
     2 => 
     array (
-      'slug' => 'business',
-      'title' => 'Business & Management Consultancy',
-      'icon' => 'Briefcase',
-      'short' => 'Strategy, process optimization, feasibility studies, project and program management, governance, institutional strengthening and change management.',
+      'slug' => 'engineering',
+      'number' => '03',
+      'title' => 'Engineering',
+      'icon' => 'Building2',
+      'tagline' => 'Applying technical expertise to sustainable development.',
+      'short' => 'Technical consultancy, planning, design, and project advisory services that help clients develop resilient, efficient, and sustainable infrastructure and built-environment solutions.',
+      'intro' => 
+      array (
+        0 => 'Our engineering practice provides technical consultancy, planning, design, and project advisory services that help clients develop resilient, efficient, and sustainable infrastructure and built-environment solutions.',
+        1 => 'We integrate engineering principles, technical analysis, environmental considerations, and project management expertise to support informed investment decisions and effective project delivery.',
+      ),
+      'capabilities' => 
+      array (
+        0 => 'Engineering Design and Technical Consultancy',
+        1 => 'Infrastructure Planning and Development Advisory',
+        2 => 'Engineering Feasibility Studies and Technical Assessments',
+        3 => 'Project Planning, Cost Estimation, and Technical Documentation',
+        4 => 'Construction Project Management and Technical Supervision',
+        5 => 'Environmental and Sustainability Advisory',
+        6 => 'Water, Sanitation, and Infrastructure Planning',
+        7 => 'Engineering Data Analysis and Geospatial Solutions',
+        8 => 'Infrastructure Asset Assessment and Management',
+      ),
+      'closing' => 'Our engineering services are guided by technical integrity, applicable professional standards, risk management, and the pursuit of long-term project value.',
     ),
   ),
   'services' => 
@@ -57,14 +120,15 @@ return array (
       'slug' => 'engineering-consultancy',
       'practice' => 'engineering',
       'icon' => 'Building2',
-      'title' => 'Engineering Consultancy',
-      'short' => 'Coordinated design and technical advisory for buildings, infrastructure and complex developments.',
-      'headline' => 'Coordinated engineering design for buildings, infrastructure and complex developments.',
+      'title' => 'Engineering',
+      'short' => 'Technical consultancy, planning, design, and project advisory for resilient, efficient, and sustainable infrastructure and built environments.',
+      'headline' => 'Applying technical expertise to sustainable development.',
       'intro' => 
       array (
-        0 => 'Our engineering consultancy practice provides coordinated technical advisory and design services for buildings, infrastructure and complex developments, across civil, structural, electrical, renewable energy, mechanical/HVAC, wet services, ICT infrastructure and project coordination.',
-        1 => 'Engineering assignments are undertaken in accordance with applicable Tanzanian statutory, regulatory and professional requirements, and through appropriately qualified and registered professionals where required.',
-        2 => 'We coordinate across disciplines (architecture and structure, civil and wet services, civil and electrical, architecture and HVAC, architecture and ICT, electrical and solar/BESS, mechanical and structural) so that space, structure, utilities, energy, digital infrastructure and operational requirements are resolved as one system before implementation.',
+        0 => 'Our engineering practice provides technical consultancy, planning, design, and project advisory services that help clients develop resilient, efficient, and sustainable infrastructure and built-environment solutions.',
+        1 => 'We integrate engineering principles, technical analysis, environmental considerations, and project management expertise to support informed investment decisions and effective project delivery.',
+        2 => 'Engineering assignments are undertaken in accordance with applicable Tanzanian statutory, regulatory and professional requirements, and through appropriately qualified and registered professionals where required.',
+        3 => 'We coordinate across disciplines (architecture and structure, civil and wet services, civil and electrical, architecture and HVAC, architecture and ICT, electrical and solar/BESS, mechanical and structural) so that space, structure, utilities, energy, digital infrastructure and operational requirements are resolved as one system before implementation.',
       ),
       'features' => 
       array (
@@ -102,16 +166,18 @@ return array (
     ),
     1 => 
     array (
-      'slug' => 'business-management-consultancy',
+      'slug' => 'consulting-advisory',
       'practice' => 'business',
       'icon' => 'Briefcase',
-      'title' => 'Business & Management Consultancy',
-      'short' => 'Strategy, process optimization, feasibility studies, project and program management, governance and change management.',
-      'headline' => 'Aligning strategy, operations, technology and implementation.',
+      'title' => 'Consulting & Advisory',
+      'short' => 'Strategy, institutional strengthening, programme management, MEL, feasibility studies, financial and market analysis, policy advisory and capacity development.',
+      'headline' => 'Delivering strategic insight and evidence-based solutions.',
       'intro' => 
       array (
-        0 => 'Britech works with enterprises, institutions and development programs to align strategy, operations, technology and implementation, translating recommendations into practical systems, processes and measurable improvement.',
-        1 => 'Our consultants work in coordinated teams with Britech’s engineers, technology professionals, project specialists and data experts, so technical design, technology and operating requirements are considered together.',
+        0 => 'We provide multidisciplinary consulting and advisory services that support organisations in addressing operational, institutional, financial, and development challenges.',
+        1 => 'Our consulting practice integrates rigorous analysis, sector expertise, stakeholder engagement, and practical implementation planning to support informed decision-making and measurable results.',
+        2 => 'Britech works with enterprises, institutions and development programs to align strategy, operations, technology and implementation, translating recommendations into practical systems, processes and measurable improvement.',
+        3 => 'Our consultants work in coordinated teams with Britech’s engineers, technology professionals, project specialists and data experts, so technical design, technology and operating requirements are considered together.',
       ),
       'features' => 
       array (
@@ -531,85 +597,72 @@ return array (
   array (
     0 => 
     array (
-      'title' => 'Three Integrated Practices',
-      'text' => 'Engineers, technology professionals, project specialists, data experts and business consultants working in coordinated teams.',
+      'title' => 'Multidisciplinary Expertise',
+      'text' => 'Our integrated business model brings together technology, engineering, and advisory capabilities, enabling clients to address interconnected challenges through coordinated solutions.',
       'icon' => 'Layers',
     ),
     1 => 
     array (
-      'title' => 'Engineering Delivery',
-      'text' => '10+ engineering projects delivered, through appropriately qualified and registered professionals where required.',
-      'icon' => 'Building2',
+      'title' => 'Innovation with Purpose',
+      'text' => 'We focus on applying appropriate technologies, analytical methods, and engineering solutions to achieve practical improvements rather than pursuing innovation for its own sake.',
+      'icon' => 'Rocket',
     ),
     2 => 
     array (
-      'title' => 'Own Digital Products',
-      'text' => 'HESABU, Foresta360, Shamba BI and the Britech Universal DDI Product Suite, alongside platforms such as RASIFlow and Resulynx.',
-      'icon' => 'Package',
+      'title' => 'Client-Centred Delivery',
+      'text' => 'We develop solutions around our clients’ objectives, operating environments, resource considerations, and long-term priorities.',
+      'icon' => 'Users',
     ),
     3 => 
     array (
-      'title' => 'Compliance & Integrity',
-      'text' => 'We operate in full compliance with Tanzanian laws and ICT regulations, upholding integrity, transparency, and accountability.',
-      'icon' => 'Scale',
+      'title' => 'Security, Quality, and Reliability',
+      'text' => 'We integrate security awareness, technical quality, responsible data management, and operational resilience into our approach to solution development and service delivery.',
+      'icon' => 'ShieldCheck',
     ),
     4 => 
     array (
-      'title' => 'Domain Registrar & Hosting',
-      'text' => 'Accredited .tz domain registrar with nearly 200 domains and hosted accounts on secure, high-performance infrastructure.',
+      'title' => 'Local Understanding, Regional Ambition',
+      'text' => 'With our operational base in Tanzania, we combine an understanding of local and regional contexts with professional methodologies and an ambition to serve institutions and enterprises across Africa.',
       'icon' => 'Globe',
     ),
     5 => 
     array (
-      'title' => 'Custom Mobile Applications',
-      'text' => '10+ custom iOS and Android apps built with Flutter and React Native for agriculture, health, and finance.',
-      'icon' => 'Smartphone',
-    ),
-    6 => 
-    array (
-      'title' => 'Professional Expertise',
-      'text' => 'Leadership certified in PMP, CISA, ITIL, and CISSP, bringing global best practice in delivery, security and governance.',
-      'icon' => 'BadgeCheck',
-    ),
-    7 => 
-    array (
-      'title' => 'Client Base',
-      'text' => 'More than 50 clients served, with long-term partnerships across the public sector, development programs and business.',
-      'icon' => 'Users',
-    ),
-    8 => 
-    array (
-      'title' => 'Bilingual Training & Support',
-      'text' => 'Human-centered training and helpdesk support delivered in English and Kiswahili, matched to each user’s role.',
-      'icon' => 'GraduationCap',
+      'title' => 'Long-Term Value',
+      'text' => 'We consider sustainability, maintainability, institutional ownership, and measurable outcomes essential components of successful project delivery.',
+      'icon' => 'Sprout',
     ),
   ),
   'values' => 
   array (
     0 => 
     array (
-      'title' => 'Quality',
-      'text' => 'We combine creativity and innovation to deliver solutions that provide real, lasting value: simple yet impactful.',
+      'title' => 'Integrity',
+      'text' => 'We uphold transparency, accountability, ethical conduct, and professional responsibility in our relationships and business practices.',
     ),
     1 => 
     array (
-      'title' => 'People',
-      'text' => 'We attract top talent, invest in their growth, and recognize their contributions. Our team is our greatest asset.',
+      'title' => 'Innovation',
+      'text' => 'We embrace continuous improvement, emerging technologies, and creative problem-solving to address evolving challenges.',
     ),
     2 => 
     array (
-      'title' => 'Teamwork',
-      'text' => 'We believe in the power of collaboration. By leveraging our collective strengths, we achieve excellence together.',
+      'title' => 'Excellence',
+      'text' => 'We pursue high standards of technical quality, service delivery, and professional performance.',
     ),
     3 => 
     array (
-      'title' => 'Customers',
-      'text' => 'Our clients are at the heart of our business. We build lasting relationships through responsive, personalized service.',
+      'title' => 'Collaboration',
+      'text' => 'We value teamwork, multidisciplinary thinking, knowledge sharing, and long-term partnerships.',
     ),
     4 => 
     array (
-      'title' => 'Integrity',
-      'text' => 'We act with honesty, transparency, and accountability. Doing the right thing is non-negotiable.',
+      'title' => 'Client Commitment',
+      'text' => 'We place client needs, operational realities, and measurable outcomes at the centre of our work.',
+    ),
+    5 => 
+    array (
+      'title' => 'Sustainability',
+      'text' => 'We promote solutions that create lasting economic, institutional, technological, and environmental value.',
     ),
   ),
   'partners' => 
@@ -784,43 +837,29 @@ return array (
   array (
     0 => 
     array (
-      'title' => 'Strategy',
-      'text' => 'Business goals and outcomes.',
+      'title' => 'Understand',
+      'text' => 'We begin by understanding our clients’ operating environments, strategic objectives, institutional capabilities, and underlying challenges.',
     ),
     1 => 
     array (
-      'title' => 'Assess',
-      'text' => 'Technical, digital and operational needs.',
+      'title' => 'Design',
+      'text' => 'We translate identified needs into structured, technically sound, and context-appropriate solutions supported by sound analysis and practical implementation strategies.',
     ),
     2 => 
     array (
-      'title' => 'Design',
-      'text' => 'Engineering, systems and processes.',
+      'title' => 'Deliver',
+      'text' => 'We apply disciplined project management, quality assurance, stakeholder engagement, and professional expertise to support effective implementation.',
     ),
     3 => 
     array (
-      'title' => 'Implement',
-      'text' => 'Deployment and delivery.',
+      'title' => 'Enable',
+      'text' => 'We prioritise knowledge transfer, user adoption, institutional ownership, and long-term operational sustainability.',
     ),
     4 => 
     array (
-      'title' => 'Assure',
-      'text' => 'Quality assurance, security and optimization.',
+      'title' => 'Improve',
+      'text' => 'We encourage continuous learning, performance monitoring, and iterative improvement to strengthen outcomes and maximise long-term value.',
     ),
-  ),
-  'sectors' => 
-  array (
-    0 => 'Hospitality & Tourism',
-    1 => 'Real Estate',
-    2 => 'Agriculture & Agribusiness',
-    3 => 'Development Programs',
-    4 => 'Financial Services',
-    5 => 'Government & Public Sector',
-    6 => 'Education',
-    7 => 'Healthcare',
-    8 => 'Logistics & Trade',
-    9 => 'Environment & Natural Resources',
-    10 => 'SMEs & Corporate Enterprises',
   ),
   'positioning' => 
   array (
@@ -833,8 +872,8 @@ return array (
     array (
       'slug' => 'government-public-sector',
       'icon' => 'Landmark',
-      'title' => 'Government & Public Sector',
-      'short' => 'Digital governance, service delivery, and institutional systems.',
+      'title' => 'Government & Public Institutions',
+      'short' => 'Digital public services, institutional systems, infrastructure planning, and capacity development.',
       'intro' => 'We work with public institutions to modernize service delivery, strengthen institutional capacity, and improve transparency, in full compliance with Tanzanian laws and ICT regulations.',
       'challenges' => 
       array (
@@ -859,38 +898,10 @@ return array (
     ),
     1 => 
     array (
-      'slug' => 'ngos-development-partners',
-      'icon' => 'HeartHandshake',
-      'title' => 'NGOs & Development Partners',
-      'short' => 'Data collection, M&E dashboards, and donor reporting.',
-      'intro' => 'We support NGOs and donor-funded programmes with technology that improves programme effectiveness, simplifies reporting, and turns field data into evidence.',
-      'challenges' => 
-      array (
-        0 => 'Complex reporting requirements across multiple donors',
-        1 => 'Difficulty tracking results and measuring impact',
-        2 => 'Fragmented data across implementing partners',
-        3 => 'Need for real-time visibility into programme performance',
-      ),
-      'help' => 
-      array (
-        0 => 'Mobile data collection tools',
-        1 => 'Monitoring & evaluation dashboards and KPI tracking',
-        2 => 'Data integration and automated donor reporting',
-        3 => 'Feasibility studies and digital project scoping',
-      ),
-      'related' => 
-      array (
-        0 => 'business-intelligence-services',
-        1 => 'mobile-software-development',
-        2 => 'digital-strategy-it-consulting',
-      ),
-    ),
-    2 => 
-    array (
       'slug' => 'agriculture-natural-resources',
       'icon' => 'Sprout',
-      'title' => 'Agriculture & Natural Resources',
-      'short' => 'Field apps, traceability, and resource monitoring.',
+      'title' => 'Agriculture & Agribusiness',
+      'short' => 'Agricultural information systems, operational digitisation, monitoring, traceability, and data intelligence.',
       'intro' => 'We build digital tools for agricultural organizations and natural-resource institutions to improve productivity, traceability, and data-driven decision-making.',
       'challenges' => 
       array (
@@ -913,12 +924,67 @@ return array (
         2 => 'enterprise-software-erp-development',
       ),
     ),
+    2 => 
+    array (
+      'slug' => 'healthcare',
+      'icon' => 'Stethoscope',
+      'title' => 'Healthcare & Life Sciences',
+      'short' => 'Health information management, laboratory systems, digital workflows, and operational improvement.',
+      'intro' => 'We develop digital health solutions that improve patient record-keeping, strengthen health data, and support evidence-based planning.',
+      'challenges' => 
+      array (
+        0 => 'Fragmented patient records and data silos',
+        1 => 'Limited access to care in remote areas',
+        2 => 'Need for timely, reliable health data',
+      ),
+      'help' => 
+      array (
+        0 => 'Electronic medical records (EMR)',
+        1 => 'Mobile health applications',
+        2 => 'Health data dashboards and reporting',
+        3 => 'Security and data protection for sensitive records',
+      ),
+      'related' => 
+      array (
+        0 => 'mobile-software-development',
+        1 => 'business-intelligence-services',
+        2 => 'cybersecurity-it-audit',
+      ),
+    ),
     3 => 
+    array (
+      'slug' => 'ngos-development-partners',
+      'icon' => 'HeartHandshake',
+      'title' => 'International Development & NGOs',
+      'short' => 'Programme monitoring, evaluation, institutional strengthening, research, and digital transformation.',
+      'intro' => 'We support NGOs and donor-funded programmes with technology that improves programme effectiveness, simplifies reporting, and turns field data into evidence.',
+      'challenges' => 
+      array (
+        0 => 'Complex reporting requirements across multiple donors',
+        1 => 'Difficulty tracking results and measuring impact',
+        2 => 'Fragmented data across implementing partners',
+        3 => 'Need for real-time visibility into programme performance',
+      ),
+      'help' => 
+      array (
+        0 => 'Mobile data collection tools',
+        1 => 'Monitoring & evaluation dashboards and KPI tracking',
+        2 => 'Data integration and automated donor reporting',
+        3 => 'Feasibility studies and digital project scoping',
+      ),
+      'related' => 
+      array (
+        0 => 'business-intelligence-services',
+        1 => 'mobile-software-development',
+        2 => 'digital-strategy-it-consulting',
+      ),
+    ),
+    4 => 
     array (
       'slug' => 'financial-services',
       'icon' => 'Banknote',
-      'title' => 'Financial Services',
-      'short' => 'Secure digital channels, integrations, and compliance.',
+      'title' => 'Financial Services & Enterprise',
+      'short' => 'Business systems, workflow automation, payment technologies, digital platforms, and operational advisory.',
       'intro' => 'We help financial institutions build secure, scalable digital services and stay compliant in the face of evolving threats.',
       'challenges' => 
       array (
@@ -941,39 +1007,60 @@ return array (
         2 => 'business-intelligence-services',
       ),
     ),
-    4 => 
+    5 => 
     array (
-      'slug' => 'healthcare',
-      'icon' => 'Stethoscope',
-      'title' => 'Healthcare',
-      'short' => 'Electronic medical records and health data systems.',
-      'intro' => 'We develop digital health solutions that improve patient record-keeping, strengthen health data, and support evidence-based planning.',
+      'slug' => 'trade-industry-commerce',
+      'icon' => 'Store',
+      'title' => 'Trade, Industry & Commerce',
+      'short' => 'Market intelligence, business platforms, trade facilitation, and competitiveness advisory.',
+      'intro' => 'We support trade bodies, industry associations and enterprises with market intelligence, business platforms, trade facilitation and competitiveness advisory.',
       'challenges' => 
       array (
-        0 => 'Fragmented patient records and data silos',
-        1 => 'Limited access to care in remote areas',
-        2 => 'Need for timely, reliable health data',
       ),
       'help' => 
       array (
-        0 => 'Electronic medical records (EMR)',
-        1 => 'Mobile health applications',
-        2 => 'Health data dashboards and reporting',
-        3 => 'Security and data protection for sensitive records',
+        0 => 'Market research and trade intelligence',
+        1 => 'Business platforms and digital services',
+        2 => 'Trade facilitation',
+        3 => 'Competitiveness analysis and advisory',
       ),
       'related' => 
       array (
-        0 => 'mobile-software-development',
+        0 => 'consulting-advisory',
         1 => 'business-intelligence-services',
-        2 => 'cybersecurity-it-audit',
+        2 => 'enterprise-software-erp-development',
       ),
     ),
-    5 => 
+    6 => 
+    array (
+      'slug' => 'infrastructure-built-environment',
+      'icon' => 'Building2',
+      'title' => 'Infrastructure & Built Environment',
+      'short' => 'Engineering consultancy, infrastructure assessment, technical planning, and sustainability advisory.',
+      'intro' => 'We help clients plan, design and deliver resilient, efficient and sustainable infrastructure and built-environment projects through engineering consultancy, infrastructure assessment, technical planning and sustainability advisory.',
+      'challenges' => 
+      array (
+      ),
+      'help' => 
+      array (
+        0 => 'Engineering design and technical consultancy',
+        1 => 'Infrastructure assessment and asset management',
+        2 => 'Technical planning and feasibility studies',
+        3 => 'Environmental and sustainability advisory',
+      ),
+      'related' => 
+      array (
+        0 => 'engineering-consultancy',
+        1 => 'consulting-advisory',
+        2 => 'business-intelligence-services',
+      ),
+    ),
+    7 => 
     array (
       'slug' => 'education',
       'icon' => 'GraduationCap',
-      'title' => 'Education',
-      'short' => 'E-learning platforms and institution management.',
+      'title' => 'Education & Capacity Development',
+      'short' => 'Digital learning, institutional management, knowledge systems, and professional capacity strengthening.',
       'intro' => 'We support educational institutions with technology that improves administration, expands access to learning, and builds digital skills.',
       'challenges' => 
       array (
@@ -995,7 +1082,7 @@ return array (
         2 => 'training-support-capacity-building',
       ),
     ),
-    6 => 
+    8 => 
     array (
       'slug' => 'environment-conservation',
       'icon' => 'TreePine',
@@ -1023,21 +1110,603 @@ return array (
       ),
     ),
   ),
+  'privacyPolicy' => 
+  array (
+    'updated' => '2026-11-26',
+    'sections' => 
+    array (
+      0 => 
+      array (
+        'title' => 'Introduction',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Britech Solutions Ltd (“Britech,” “the Company,” “we,” “our,” or “us”) is a multidisciplinary technology, engineering, and consulting firm headquartered in Arusha, Tanzania.',
+          ),
+          1 => 
+          array (
+            'p' => 'We recognise that the responsible collection, use, storage, and protection of personal information are fundamental to building trust, maintaining professional integrity, and delivering secure and reliable services.',
+          ),
+          2 => 
+          array (
+            'p' => 'We are committed to processing personal data lawfully, fairly, transparently, and securely in accordance with the Personal Data Protection Act, 2022 (Cap. 44) of Tanzania, its applicable regulations, and other relevant legal obligations.',
+          ),
+          3 => 
+          array (
+            'p' => 'This Privacy Policy explains how we collect, process, use, disclose, retain, and safeguard personal information when individuals interact with our corporate website, communicate with us, engage our professional services, apply for employment, or otherwise establish a business relationship with Britech.',
+          ),
+          4 => 
+          array (
+            'p' => 'This Policy applies to personal data processed in connection with our corporate activities. Individual software platforms, client-managed systems, or specialised services may be governed by additional privacy notices, contractual data protection provisions, or product-specific policies.',
+          ),
+        ),
+      ),
+      1 => 
+      array (
+        'title' => 'Our Role in Personal Data Processing',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Depending on the nature of our relationship with individuals, clients, and business partners, Britech may act as either a Data Controller or a Data Processor.',
+          ),
+          1 => 
+          array (
+            'p' => 'As a Data Controller, Britech determines the purposes and means of processing personal data collected through its corporate website, business communications, recruitment activities, professional engagements, and internal administrative operations.',
+          ),
+          2 => 
+          array (
+            'p' => 'As a Data Processor, Britech may process personal data on behalf of client organisations when providing software development, managed technology services, cloud solutions, system integration, data management, and related digital services.',
+          ),
+          3 => 
+          array (
+            'p' => 'Where we act as a Data Processor, personal data is handled in accordance with applicable legal requirements, contractual obligations, and the documented instructions of the relevant Data Controller.',
+          ),
+        ),
+      ),
+      2 => 
+      array (
+        'title' => 'Personal Information We Collect',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'We may collect and process personal information relevant to our legitimate business activities and service delivery requirements.',
+          ),
+          1 => 
+          array (
+            'p' => 'Depending on the nature of the interaction, this may include:',
+          ),
+          2 => 
+          array (
+            'h' => 'Personal and Contact Information',
+          ),
+          3 => 
+          array (
+            'p' => 'Names, email addresses, telephone numbers, job titles, organisation names, business addresses, and other contact information voluntarily provided through enquiries, registration forms, correspondence, or business engagements.',
+          ),
+          4 => 
+          array (
+            'h' => 'Professional and Employment Information',
+          ),
+          5 => 
+          array (
+            'p' => 'Curricula vitae, educational qualifications, employment history, professional credentials, references, and other information submitted in connection with recruitment, employment, consultancy, or professional engagements.',
+          ),
+          6 => 
+          array (
+            'h' => 'Business and Contractual Information',
+          ),
+          7 => 
+          array (
+            'p' => 'Information relating to client enquiries, service agreements, proposals, contractual engagements, supplier relationships, billing, and project-related correspondence.',
+          ),
+          8 => 
+          array (
+            'h' => 'Technical and Website Usage Information',
+          ),
+          9 => 
+          array (
+            'p' => 'Internet Protocol (IP) addresses, browser characteristics, device information, website interaction data, access logs, cookies, and similar technical information collected where applicable through our website and supporting infrastructure.',
+          ),
+          10 => 
+          array (
+            'h' => 'Project and Service-Related Information',
+          ),
+          11 => 
+          array (
+            'p' => 'Information supplied by clients or authorised representatives in connection with consulting assignments, engineering projects, software implementation, research activities, technical support, or managed digital services.',
+          ),
+          12 => 
+          array (
+            'h' => 'Additional Information',
+          ),
+          13 => 
+          array (
+            'p' => 'Other information voluntarily provided to us or reasonably required for specified business purposes, subject to applicable legal requirements.',
+          ),
+          14 => 
+          array (
+            'p' => 'Where sensitive personal data is involved, we apply the additional legal requirements and safeguards relevant to its processing.',
+          ),
+        ),
+      ),
+      3 => 
+      array (
+        'title' => 'How We Collect Personal Data',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'We may obtain personal information through:',
+          ),
+          1 => 
+          array (
+            'ul' => 
+            array (
+              0 => 'Direct interactions, including emails, telephone calls, meetings, and business correspondence.',
+              1 => 'Website contact forms, service enquiries, and other online submissions.',
+              2 => 'Recruitment applications and employment-related processes.',
+              3 => 'Client onboarding, consultancy assignments, and contractual engagements.',
+              4 => 'Authorised use of our software platforms and digital services.',
+              5 => 'Events, professional engagements, and business development activities.',
+              6 => 'Third parties, business partners, or publicly accessible professional sources where collection is lawful and relevant to legitimate business purposes.',
+            ),
+          ),
+          2 => 
+          array (
+            'p' => 'We aim to collect only information that is adequate, relevant, and necessary for the purposes for which it is required.',
+          ),
+        ),
+      ),
+      4 => 
+      array (
+        'title' => 'How We Use Personal Data',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Britech processes personal information for specified and lawful purposes, including:',
+          ),
+          1 => 
+          array (
+            'ul' => 
+            array (
+              0 => 'Service Delivery: Responding to enquiries, preparing proposals, managing contractual relationships, implementing projects, and delivering technology, engineering, and consulting services.',
+              1 => 'Client Relationship Management: Maintaining professional communication, providing customer support, coordinating service delivery, and managing ongoing engagements.',
+              2 => 'Digital Platform Operations: Supporting the administration, functionality, security, maintenance, and technical performance of digital systems and platforms under our responsibility.',
+              3 => 'Recruitment and Human Resources: Evaluating applications, administering employment relationships, and fulfilling relevant employment obligations.',
+              4 => 'Business Administration: Managing financial records, contractual documentation, supplier relationships, internal reporting, and other legitimate administrative requirements.',
+              5 => 'Security and Risk Management: Protecting our website, information systems, infrastructure, users, and business operations against unauthorised access, misuse, fraud, and cybersecurity threats.',
+              6 => 'Service Improvement: Evaluating service performance, identifying operational improvements, and enhancing user experience through lawful and proportionate analysis.',
+              7 => 'Marketing and Communication: Sharing relevant company updates, professional insights, service information, and promotional communications where permitted by law and, where required, with consent.',
+              8 => 'Regulatory Compliance: Meeting applicable legal, statutory, contractual, and regulatory obligations.',
+            ),
+          ),
+          2 => 
+          array (
+            'p' => 'We do not use personal information for purposes incompatible with those communicated at collection unless another lawful basis permits or requires such processing.',
+          ),
+        ),
+      ),
+      5 => 
+      array (
+        'title' => 'Lawful Basis for Processing',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'We process personal data only where there is a valid lawful basis under applicable data protection legislation.',
+          ),
+          1 => 
+          array (
+            'p' => 'Depending on the circumstances, processing may be based on:',
+          ),
+          2 => 
+          array (
+            'ul' => 
+            array (
+              0 => 'The individual\'s consent, where required.',
+              1 => 'The necessity to perform a contract or take requested pre-contractual steps.',
+              2 => 'Compliance with applicable legal or regulatory obligations.',
+              3 => 'Legitimate business interests where permitted by law and appropriately balanced against individuals\' rights.',
+              4 => 'Other lawful grounds recognised under applicable legislation.',
+            ),
+          ),
+          3 => 
+          array (
+            'p' => 'Where processing relies on consent, individuals may withdraw that consent, subject to applicable legal limitations. Withdrawal does not invalidate processing that was lawful before the withdrawal.',
+          ),
+        ),
+      ),
+      6 => 
+      array (
+        'title' => 'Data Protection and Information Security',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Britech recognises information security as an essential component of responsible data management and professional service delivery.',
+          ),
+          1 => 
+          array (
+            'p' => 'We seek to apply appropriate technical and organisational safeguards proportionate to the nature, sensitivity, and risks associated with the personal information being processed.',
+          ),
+          2 => 
+          array (
+            'p' => 'These safeguards may include access controls, authentication mechanisms, encryption, secure communications, system monitoring, backup and recovery procedures, vulnerability management, staff confidentiality obligations, and security awareness practices, as appropriate to the relevant systems and services.',
+          ),
+          3 => 
+          array (
+            'p' => 'Access to personal data is restricted according to operational requirements and authorised responsibilities.',
+          ),
+          4 => 
+          array (
+            'p' => 'Although reasonable safeguards are applied, no method of electronic transmission or data storage can guarantee absolute security.',
+          ),
+          5 => 
+          array (
+            'p' => 'Where a personal data security incident occurs, we will assess, contain, investigate, and address the incident and make required notifications in accordance with applicable law.',
+          ),
+        ),
+      ),
+      7 => 
+      array (
+        'title' => 'Data Sharing and Disclosure',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'We do not sell personal information.',
+          ),
+          1 => 
+          array (
+            'p' => 'Personal data may be disclosed to authorised third parties where reasonably necessary and legally permitted, including:',
+          ),
+          2 => 
+          array (
+            'ul' => 
+            array (
+              0 => 'Technology providers, hosting companies, and other contracted service providers.',
+              1 => 'Professional advisers, auditors, and consultants acting under appropriate confidentiality obligations.',
+              2 => 'Business partners or subcontractors involved in authorised service delivery.',
+              3 => 'Government agencies, regulators, courts, or law enforcement authorities where disclosure is legally required.',
+              4 => 'Client organisations or authorised representatives where disclosure is consistent with the relevant contractual relationship and applicable law.',
+            ),
+          ),
+          3 => 
+          array (
+            'p' => 'Where third parties process personal data on our behalf, we seek to establish appropriate contractual, confidentiality, and security requirements consistent with their responsibilities.',
+          ),
+        ),
+      ),
+      8 => 
+      array (
+        'title' => 'International Data Transfers',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Britech may engage technology providers, infrastructure services, professional partners, or client organisations operating outside Tanzania.',
+          ),
+          1 => 
+          array (
+            'p' => 'Where such arrangements involve the transfer or processing of personal data outside Tanzania, we will apply the requirements of the Personal Data Protection Act and applicable regulations, including necessary authorisations, permits, and safeguards where required.',
+          ),
+          2 => 
+          array (
+            'p' => 'International transfers will be assessed with regard to the nature of the information, the purpose of processing, the recipient, and the applicable legal requirements.',
+          ),
+        ),
+      ),
+      9 => 
+      array (
+        'title' => 'Data Retention',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'We retain personal information only for as long as reasonably necessary to fulfil the purposes for which it was collected or to comply with applicable legal, regulatory, contractual, accounting, or legitimate dispute-resolution requirements.',
+          ),
+          1 => 
+          array (
+            'p' => 'Retention periods may vary depending on the nature of the information and the relevant business activity.',
+          ),
+          2 => 
+          array (
+            'p' => 'When personal data is no longer required, we take appropriate steps to securely delete, anonymise, or otherwise dispose of it in accordance with applicable requirements.',
+          ),
+          3 => 
+          array (
+            'p' => 'Where Britech processes personal data on behalf of a client, retention and deletion arrangements are also subject to the relevant contractual terms and lawful instructions.',
+          ),
+        ),
+      ),
+      10 => 
+      array (
+        'title' => 'Your Personal Data Rights',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Subject to applicable law, individuals may have the right to:',
+          ),
+          1 => 
+          array (
+            'ul' => 
+            array (
+              0 => 'Receive information about the collection and processing of their personal data.',
+              1 => 'Request access to personal data held about them.',
+              2 => 'Request correction or updating of inaccurate or incomplete information.',
+              3 => 'Request deletion, blocking, or restriction of personal data where legally applicable.',
+              4 => 'Object to certain forms of personal data processing.',
+              5 => 'Withdraw consent where consent is the applicable processing basis.',
+              6 => 'Raise concerns or submit complaints regarding the handling of personal information.',
+              7 => 'Exercise other rights available under applicable data protection legislation.',
+            ),
+          ),
+          2 => 
+          array (
+            'p' => 'Requests will be reviewed and addressed in accordance with applicable statutory procedures, timeframes, and limitations.',
+          ),
+          3 => 
+          array (
+            'p' => 'We may request reasonable information to verify the identity and authority of an individual before processing a request.',
+          ),
+        ),
+      ),
+      11 => 
+      array (
+        'title' => 'Cookies and Website Technologies',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Our website may use cookies and similar technologies to support essential website functionality, security, user experience, and performance analysis.',
+          ),
+          1 => 
+          array (
+            'p' => 'Where applicable, these technologies may collect information about browser settings, device characteristics, and website interactions.',
+          ),
+          2 => 
+          array (
+            'p' => 'Visitors may manage or restrict cookies through their browser settings and any cookie preference controls made available on our website.',
+          ),
+          3 => 
+          array (
+            'p' => 'Where consent is legally required for non-essential cookies or tracking technologies, such technologies will be subject to the applicable consent requirements.',
+          ),
+          4 => 
+          array (
+            'p' => 'Disabling certain cookies may affect the functionality or performance of some website features.',
+          ),
+        ),
+      ),
+      12 => 
+      array (
+        'title' => 'Children\'s Privacy',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Our corporate website and professional services are primarily intended for business users, organisations, and individuals engaging with us in a professional capacity.',
+          ),
+          1 => 
+          array (
+            'p' => 'We do not intentionally solicit personal information from children through our general corporate website.',
+          ),
+          2 => 
+          array (
+            'p' => 'Where our services involve the lawful processing of children\'s personal data on behalf of client organisations, such processing is subject to appropriate legal, contractual, and security safeguards.',
+          ),
+          3 => 
+          array (
+            'p' => 'If we become aware that children\'s personal information has been collected unlawfully, we will take appropriate corrective action.',
+          ),
+        ),
+      ),
+      13 => 
+      array (
+        'title' => 'Third-Party Websites and Services',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Our website may contain links to external websites, platforms, or services operated by third parties.',
+          ),
+          1 => 
+          array (
+            'p' => 'These websites and services may maintain their own privacy policies and data processing practices.',
+          ),
+          2 => 
+          array (
+            'p' => 'Britech is not responsible for the privacy practices of independent third-party websites that are outside our control.',
+          ),
+          3 => 
+          array (
+            'p' => 'We encourage visitors to review the applicable privacy notices before providing personal information to external services.',
+          ),
+        ),
+      ),
+      14 => 
+      array (
+        'title' => 'Artificial Intelligence and Automated Processing',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'As part of our digital transformation activities, Britech may develop, integrate, or support artificial intelligence, analytics, and automated processing technologies.',
+          ),
+          1 => 
+          array (
+            'p' => 'Where such technologies involve personal data, processing will be subject to applicable data protection requirements, defined purposes, appropriate safeguards, and relevant contractual obligations.',
+          ),
+          2 => 
+          array (
+            'p' => 'We seek to apply responsible data governance principles, including data minimisation, confidentiality, access restrictions, and appropriate human oversight where relevant.',
+          ),
+          3 => 
+          array (
+            'p' => 'Personal data supplied to Britech for professional or client engagements will not be used to train unrelated third-party AI models without an appropriate lawful basis and necessary authorisation.',
+          ),
+          4 => 
+          array (
+            'p' => 'Where automated processing materially affects individuals\' rights or interests, applicable legal protections will be observed.',
+          ),
+        ),
+      ),
+      15 => 
+      array (
+        'title' => 'Data Protection Governance',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Britech is committed to maintaining appropriate internal responsibilities, procedures, and controls for managing personal information.',
+          ),
+          1 => 
+          array (
+            'p' => 'Our data protection governance approach encompasses accountability, staff awareness, access management, lawful processing, incident response, and periodic review of relevant data handling practices.',
+          ),
+          2 => 
+          array (
+            'p' => 'Where required by law, we designate responsible personnel to oversee data protection matters, coordinate compliance activities, and respond to requests or concerns relating to personal information.',
+          ),
+        ),
+      ),
+      16 => 
+      array (
+        'title' => 'Changes to This Privacy Policy',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'We may periodically review and update this Privacy Policy to reflect changes in applicable legislation, regulatory guidance, business operations, technologies, or data processing activities.',
+          ),
+          1 => 
+          array (
+            'p' => 'The latest version will be published on our official website with an updated revision date.',
+          ),
+          2 => 
+          array (
+            'p' => 'Where material changes require additional notification or consent under applicable law, appropriate measures will be taken.',
+          ),
+        ),
+      ),
+      17 => 
+      array (
+        'title' => 'Contact and Data Protection Enquiries',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Individuals wishing to request information, exercise their data protection rights, or raise concerns about how their personal information is handled may contact:',
+          ),
+          1 => 
+          array (
+            'address' => 
+            array (
+              0 => 'Britech Solutions Ltd',
+              1 => 'Arusha, United Republic of Tanzania',
+              2 => 'Data Protection Contact: info@britechsolutions.co.tz',
+              3 => 'Website: https://britechsolutions.co.tz',
+            ),
+          ),
+          2 => 
+          array (
+            'p' => 'Please include sufficient information to enable us to understand and respond to your request. Sensitive personal information should not be included unnecessarily in initial email correspondence.',
+          ),
+        ),
+      ),
+      18 => 
+      array (
+        'title' => 'Regulatory Complaints',
+        'blocks' => 
+        array (
+          0 => 
+          array (
+            'p' => 'Individuals who believe that their personal data has been processed in violation of applicable data protection legislation may raise their concerns with Britech or lodge a complaint with the relevant supervisory authority.',
+          ),
+          1 => 
+          array (
+            'p' => 'In Tanzania, the responsible supervisory authority is the Personal Data Protection Commission (PDPC).',
+          ),
+          2 => 
+          array (
+            'p' => 'Official Website: https://www.pdpc.go.tz',
+          ),
+        ),
+      ),
+    ),
+    'closing' => 
+    array (
+      0 => 'Britech Solutions Ltd',
+      1 => 'Driven by Innovation, Powered by Technology',
+      2 => 'Our Commitment: Protecting personal data, respecting privacy rights, and promoting responsible digital innovation.',
+    ),
+  ),
+  'consents' => 
+  array (
+    'version' => '2026-11-26',
+    'privacy' => 
+    array (
+      'label' => 'Privacy Policy Acknowledgement (Required)',
+      'text' => 'I confirm that I have read and understood the Britech Solutions Ltd Privacy Policy and acknowledge that my personal data will be collected, processed, and protected in accordance with applicable data protection laws for the purpose of responding to my enquiry or delivering requested services.',
+    ),
+    'marketing' => 
+    array (
+      'label' => 'Marketing & Communications Consent',
+      'text' => 'I voluntarily consent to receiving company news, product and service updates, event invitations, and promotional communications from Britech Solutions Ltd. I understand that I may withdraw my consent or unsubscribe at any time.',
+    ),
+    'media' => 
+    array (
+      'label' => 'Photography & Video Consent',
+      'text' => 'I voluntarily consent to Britech Solutions Ltd using photographs or videos in which I am identifiable for corporate communications, publicity, and promotional purposes, as specified in the applicable media consent notice. I understand that I may withdraw my consent at any time, subject to applicable legal limitations.',
+    ),
+  ),
+  'about' => 
+  array (
+    'whoWeAre' => 
+    array (
+      0 => 'Britech Solutions Ltd is a multidisciplinary technology, engineering, and consulting firm headquartered in Arusha, Tanzania. We provide integrated solutions that enable organisations to navigate complex challenges, improve operational performance, strengthen institutional capabilities, and achieve sustainable growth.',
+      1 => 'Operating at the intersection of technology, engineering, and strategic advisory, we combine technical expertise, industry knowledge, and innovative thinking to deliver practical, results-oriented solutions tailored to the evolving needs of our clients.',
+      2 => 'Our capabilities span enterprise digital transformation, software engineering, artificial intelligence, cybersecurity, data-driven decision support, engineering consultancy, institutional strengthening, and strategic business advisory.',
+      3 => 'We work with businesses, public institutions, development organisations, and strategic partners to translate complex challenges into actionable solutions, helping them modernise operations, optimise resources, strengthen resilience, and unlock new opportunities for growth.',
+      4 => 'At Britech, we believe that meaningful transformation requires more than technology or technical expertise alone. It requires a clear understanding of organisational priorities, an integrated approach to problem-solving, and a sustained commitment to delivering measurable outcomes.',
+    ),
+    'vision' => 'To become Africa’s most trusted partner in digital transformation, engineering, and strategic advisory, driving innovation, institutional resilience, and sustainable growth by 2030.',
+    'mission' => 'To deliver innovative, secure, and sustainable technology, engineering, and advisory solutions that transform operations, empower organisations, strengthen institutions, and create measurable value for our clients and communities.',
+    'purposeTitle' => 'Transforming complex challenges into sustainable solutions.',
+    'purpose' => 
+    array (
+      0 => 'Our purpose is to bridge the gap between emerging technologies, technical expertise, and real-world organizational needs. We seek to enable institutions and enterprises to operate more efficiently, respond effectively to change, make informed decisions, and develop the capabilities required for long-term success.',
+      1 => 'Through integrated expertise and a commitment to responsible innovation, we aim to contribute to stronger institutions, more competitive businesses, and sustainable development across Africa.',
+    ),
+    'approachTitle' => 'Integrated Expertise. Practical Solutions. Measurable Impact.',
+    'approachIntro' => 'We recognise that complex organisational and development challenges rarely exist in isolation. Technology, infrastructure, institutional capacity, financial resources, and operational systems are often interconnected. Our multidisciplinary approach allows us to bring together the appropriate expertise to address these challenges comprehensively.',
+    'commitmentTitle' => 'Building Solutions That Create Lasting Value',
+    'commitment' => 'At Britech Solutions Ltd, our commitment is to deliver professional services and solutions that respond to real organisational needs, meet appropriate technical and quality standards, and support sustainable performance improvement. We approach every engagement with an emphasis on understanding the challenge, applying the right expertise, maintaining professional accountability, and building solutions that remain relevant beyond initial implementation. Through innovation, collaboration, and disciplined execution, we aim to establish enduring partnerships and contribute to stronger, more resilient organisations across Africa.',
+    'ctaTitle' => 'Let’s Build What Comes Next',
+    'ctaLead' => 'Your challenges deserve integrated expertise and forward-thinking solutions.',
+    'ctaText' => 'Whether you are modernising enterprise systems, strengthening institutional performance, planning infrastructure investments, or exploring new opportunities for innovation, Britech Solutions Ltd brings together the capabilities to support your transformation journey.',
+  ),
   'inquiryServices' => 
   array (
-    0 => 'Engineering Consultancy',
-    1 => 'Business & Management Consultancy',
-    2 => 'Mobile & Software Development',
-    3 => 'AI-Powered Digital Transformation',
-    4 => 'Enterprise Software & ERP',
-    5 => 'Business Intelligence',
-    6 => 'Cybersecurity & IT Audit',
-    7 => 'Digital Strategy & IT Consulting',
-    8 => 'Cloud & Infrastructure',
-    9 => 'Training & Support',
-    10 => 'Bulk SMS (Njiwa)',
-    11 => 'Product demo',
-    12 => 'Domain & Hosting',
-    13 => 'Other',
+    0 => 'Digital Transformation',
+    1 => 'Consulting & Advisory',
+    2 => 'Engineering',
+    3 => 'Mobile & Software Development',
+    4 => 'AI-Powered Digital Transformation',
+    5 => 'Enterprise Software & ERP',
+    6 => 'Business Intelligence',
+    7 => 'Cybersecurity & IT Audit',
+    8 => 'Digital Strategy & IT Consulting',
+    9 => 'Cloud & Infrastructure',
+    10 => 'Training & Support',
+    11 => 'Bulk SMS (Njiwa)',
+    12 => 'Product demo',
+    13 => 'Domain & Hosting',
+    14 => 'Other',
   ),
 );

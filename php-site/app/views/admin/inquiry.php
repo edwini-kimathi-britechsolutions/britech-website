@@ -64,4 +64,19 @@ $btn = 'inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm fon
       No notification email was sent.
     <?php endif; ?>
   </p>
+
+  <?php if (!empty($consents)): $labels = ['PRIVACY' => 'Privacy Policy', 'MARKETING' => 'Marketing emails', 'MEDIA' => 'Photos & video']; ?>
+  <div class="mt-6 rounded-2xl border border-navy-100 bg-white p-5">
+    <h2 class="text-sm font-semibold uppercase tracking-wider text-navy-500">Consent given with this message</h2>
+    <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+      <?php foreach ($consents as $c): ?>
+      <li class="flex items-center justify-between gap-3 rounded-lg bg-navy-50/70 px-3 py-2">
+        <span class="text-navy-700"><?= e($labels[$c['kind']] ?? $c['kind']) ?></span>
+        <span class="font-semibold <?= $c['granted'] ? 'text-navy-900' : 'text-navy-400' ?>"><?= $c['granted'] ? 'Yes' : 'No' ?></span>
+      </li>
+      <?php endforeach; ?>
+    </ul>
+    <p class="mt-3 text-xs text-navy-400">Wording version <?= e($consents[0]['version']) ?> · <?= e(format_datetime($consents[0]['createdAt'])) ?></p>
+  </div>
+  <?php endif; ?>
 </div>

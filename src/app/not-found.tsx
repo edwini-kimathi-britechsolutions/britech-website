@@ -7,7 +7,7 @@ export const metadata = { title: "Page not found" };
 const links = [
   { href: "/solutions", label: "Solutions" },
   { href: "/products", label: "Products" },
-  { href: "/our-work", label: "Our work" },
+  { href: "/projects-insights", label: "Projects & Insights" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];

@@ -5,6 +5,7 @@ $path = request_path();
 $items = [
     ['/admin', 'Dashboard', 'LayoutDashboard', ['ADMIN', 'EDITOR', 'AUTHOR']],
     ['/admin/inquiries', 'Inquiries', 'Inbox', ['ADMIN', 'EDITOR']],
+    ['/admin/subscribers', 'Subscribers', 'Mail', ['ADMIN', 'EDITOR']],
     ['/admin/posts', 'Blog posts', 'FileText', ['ADMIN', 'EDITOR', 'AUTHOR']],
     ['/admin/projects', 'Projects & products', 'Briefcase', ['ADMIN', 'EDITOR']],
     ['/admin/partners', 'Clients & partners', 'Handshake', ['ADMIN', 'EDITOR']],

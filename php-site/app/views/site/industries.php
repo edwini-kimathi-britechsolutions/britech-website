@@ -1,16 +1,6 @@
 <?php defined('BRITECH') || exit; ?>
-<?= page_hero('Industries', 'Expertise for the sectors that shape Africa', 'We bring engineering, technology and business expertise to enterprises, institutions and development programs across these sectors.') ?>
-<section class="pt-16 sm:pt-20">
-  <div class="<?= CONTAINER ?>">
-    <h2 class="text-sm font-semibold uppercase tracking-[0.2em] text-navy-500">Sectors we support</h2>
-    <ul class="mt-5 flex flex-wrap gap-2">
-      <?php foreach (data('sectors') as $sec): ?>
-      <li class="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-medium text-navy-700"><?= e($sec) ?></li>
-      <?php endforeach; ?>
-    </ul>
-  </div>
-</section>
-<section class="py-12 sm:py-16">
+<?= page_hero('Industries', 'Industries and sectors we serve', 'Our multidisciplinary capabilities enable us to support organisations operating across a range of sectors.') ?>
+<section class="py-20 sm:py-24">
   <div class="<?= CONTAINER ?> grid gap-5 md:grid-cols-2 lg:grid-cols-3">
     <?php foreach (data('industries') as $i => $ind): ?>
     <div data-reveal style="transition-delay:<?= ($i % 3) * 80 ?>ms">

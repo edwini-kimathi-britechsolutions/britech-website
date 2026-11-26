@@ -6,6 +6,7 @@ import { clientIp } from "@/lib/auth";
 import { sendInquiryNotification } from "@/lib/mail";
 import { INQUIRY_SERVICES } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
+import { recordConsents, subscribe } from "@/lib/newsletter";
 
 export type ContactState = { error?: string; ok?: boolean } | undefined;
 
@@ -34,6 +35,10 @@ export async function submitInquiry(_: ContactState, fd: FormData): Promise<Cont
   const startedAt = Number(fd.get("t"));
   if (!startedAt || Date.now() - startedAt < MIN_FILL_MS) return { error: "Please take a moment to complete the form, then send it again." };
 
+  if (fd.get("consent_privacy") !== "on") return { error: "Please confirm that you have read the Privacy Policy." };
+  const marketing = fd.get("consent_marketing") === "on";
+  const media = fd.get("consent_media") === "on";
+
   const parsed = Inquiry.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
@@ -47,6 +52,18 @@ export async function submitInquiry(_: ContactState, fd: FormData): Promise<Cont
   const inquiry = await db.inquiry.create({
     data: { ...d, company: d.company || null, phone: d.phone || null, ip: ip.slice(0, 64) },
   });
+
+  // Consent log for this enquiry; ticking marketing also subscribes them to the newsletter.
+  await recordConsents(
+    d.email,
+    [
+      { kind: "PRIVACY", granted: true },
+      { kind: "MARKETING", granted: marketing },
+      { kind: "MEDIA", granted: media },
+    ],
+    { source: "contact", ip, inquiryId: inquiry.id }
+  );
+  if (marketing) await subscribe(d.email, { name: `${d.firstName} ${d.lastName}`, source: "contact", ip });
 
   // Email the team. A mail failure never loses the inquiry — it is saved and shown in the admin.
   try {

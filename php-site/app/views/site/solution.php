@@ -7,6 +7,8 @@ $others = array_slice(array_merge(
     array_values(array_filter(data('services'), fn ($s) => $s['practice'] !== $service['practice']))
 ), 0, 3);
 $practice = current(array_filter(data('practices'), fn ($p) => $p['slug'] === $service['practice']));
+// Engineering and Consulting have one page each, so that page carries the practice's full capability list.
+$showCapabilities = $practice && count(services_in($practice['slug'])) === 1;
 $delivery = data('serviceProcess')[$service['slug']] ?? null;
 ?>
 <section class="relative overflow-hidden border-b border-navy-100 bg-navy-50/50">
@@ -37,9 +39,23 @@ $delivery = data('serviceProcess')[$service['slug']] ?? null;
   </div>
 </section>
 
+<?php if ($showCapabilities): ?>
+<section class="pb-16 sm:pb-20">
+  <div class="<?= CONTAINER ?>">
+    <h2 class="text-3xl font-bold tracking-tight text-navy-900">Our capabilities</h2>
+    <ul class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <?php foreach ($practice['capabilities'] as $c): ?>
+      <li class="flex gap-3 rounded-xl border border-navy-100 bg-white p-4 text-sm font-medium text-navy-800"><?= icon('Check', 'mt-0.5 h-4 w-4 shrink-0 text-navy-900') ?> <?= e($c) ?></li>
+      <?php endforeach; ?>
+    </ul>
+    <p class="mt-6 max-w-3xl leading-relaxed text-navy-600"><?= e($practice['closing']) ?></p>
+  </div>
+</section>
+<?php endif; ?>
+
 <section class="border-y border-navy-100 bg-navy-50/40 py-16 sm:py-20">
   <div class="<?= CONTAINER ?>">
-    <h2 class="text-3xl font-bold tracking-tight text-navy-900">What we deliver</h2>
+    <h2 class="text-3xl font-bold tracking-tight text-navy-900"><?= $showCapabilities ? 'Areas of expertise' : 'What we deliver' ?></h2>
     <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       <?php foreach ($service['features'] as $f): ?>
       <div class="rounded-2xl border border-navy-100 bg-white p-6">

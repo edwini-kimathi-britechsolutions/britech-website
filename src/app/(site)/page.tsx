@@ -8,7 +8,7 @@ import { CountUp, Reveal } from "@/components/motion";
 import { PartnerLogos, PostCard } from "@/components/site-cards";
 import { ButtonLink, Container, PartnerMarquee, SectionHeading } from "@/components/ui";
 import { getHeroLogos, getLatestPosts, getPartnerPreview, getSettings, getTestimonials } from "@/lib/content";
-import { contactHref, engagementProcess, industries, practices, sectors, servicesIn, stats, telHref, values } from "@/lib/data";
+import { about, contactHref, engagementProcess, industries, practices, servicesIn, stats, telHref, values } from "@/lib/data";
 
 export default async function Home() {
   const [{ partners, total: partnerTotal }, heroLogos, testimonials, posts, settings] = await Promise.all([
@@ -62,39 +62,34 @@ export default async function Home() {
       <section className="bg-navy-50/50 py-20 sm:py-28">
         <Container>
           <div className="grid items-end gap-6 lg:grid-cols-2">
-            <SectionHeading center={false} eyebrow="What we do" title="Three practices, one integrated team" />
+            <SectionHeading center={false} eyebrow="What we do" title="Technology. Engineering. Strategic Advisory." />
             <p className="text-lg text-navy-500 lg:pb-2">
-              Engineers, technology professionals and business consultants work in coordinated teams, so technical design, technology
-              and operating requirements are considered together.
+              Operating at the intersection of technology, engineering, and strategic advisory, we combine technical expertise, industry
+              knowledge, and innovative thinking to deliver practical, results-oriented solutions.
             </p>
           </div>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {practices.map((pr, i) => {
               const list = servicesIn(pr.slug);
-              const single = list.length === 1 ? list[0] : null;
-              const href = single ? `/solutions/${single.slug}` : `/solutions#${pr.slug}`;
+              const href = list.length === 1 ? `/solutions/${list[0].slug}` : `/solutions#${pr.slug}`;
               return (
                 <Reveal key={pr.slug} delay={i * 80}>
                   <div className="flex h-full flex-col rounded-2xl border border-navy-100 bg-white p-7">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
-                      <Icon name={pr.icon} className="h-6 w-6" />
-                    </span>
+                    <div className="flex items-center justify-between">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
+                        <Icon name={pr.icon} className="h-6 w-6" />
+                      </span>
+                      <span className="text-3xl font-extrabold tracking-tight text-navy-100">{pr.number}</span>
+                    </div>
                     <h3 className="mt-5 text-xl font-semibold text-navy-900">{pr.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-navy-500">{pr.short}</p>
-                    <ul className="mt-5 flex-1 space-y-2 border-t border-navy-100 pt-5 text-sm">
-                      {single
-                        ? single.features.map((ft) => (
-                            <li key={ft.title} className="font-medium text-navy-700">
-                              {ft.title}
-                            </li>
-                          ))
-                        : list.map((sv) => (
-                            <li key={sv.slug}>
-                              <Link href={`/solutions/${sv.slug}`} className="font-medium text-navy-700 underline-offset-4 hover:text-navy-900 hover:underline">
-                                {sv.title}
-                              </Link>
-                            </li>
-                          ))}
+                    <p className="mt-1 font-medium text-navy-700">{pr.tagline}</p>
+                    <ul className="mt-5 flex-1 space-y-2 border-t border-navy-100 pt-5 text-sm text-navy-600">
+                      {pr.capabilities.slice(0, 6).map((c) => (
+                        <li key={c} className="flex gap-2">
+                          <span aria-hidden className="mt-2 h-1 w-1 shrink-0 rounded-full bg-navy-400" />
+                          {c}
+                        </li>
+                      ))}
                     </ul>
                     <Link href={href} className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy-900 underline-offset-4 hover:underline">
                       Explore {pr.title} <ArrowRight className="h-4 w-4" />
@@ -138,8 +133,7 @@ export default async function Home() {
           <div className="grid items-end gap-6 lg:grid-cols-2">
             <SectionHeading center={false} eyebrow="Who we serve" title="Solutions across multiple sectors" />
             <p className="text-lg text-navy-500 lg:pb-2">
-              We support enterprises, institutions and development programs in {sectors.length} sectors, from hospitality and real estate
-              to government, finance and natural resources.
+              Our multidisciplinary capabilities enable us to support organisations operating across a range of sectors.
             </p>
           </div>
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -178,10 +172,10 @@ export default async function Home() {
       <section className="py-20 sm:py-28">
         <Container>
           <div className="grid items-end gap-6 lg:grid-cols-2">
-            <SectionHeading center={false} eyebrow="How we work" title="One integrated delivery model" />
+            <SectionHeading center={false} eyebrow="Our approach" title={about.approachTitle} />
             <p className="text-lg text-navy-500 lg:pb-2">
-              From business goals to assurance, every engagement follows the same accountable path across engineering, technology and
-              operations.
+              Complex organisational and development challenges rarely exist in isolation. Our multidisciplinary approach brings together
+              the appropriate expertise to address them comprehensively.
             </p>
           </div>
           <ol className="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
@@ -236,17 +230,16 @@ export default async function Home() {
         <Container>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <SectionHeading center={false} eyebrow="Who we are" title="Built for complex, multidisciplinary challenges" />
+              <SectionHeading center={false} eyebrow="Who we are" title="Transforming complex challenges into sustainable solutions" />
             </div>
             <div className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-navy-500">
-                Britech Solutions Limited is a Tanzania-based multidisciplinary professional services and technology company in Arusha.
-                For more than eight years we have helped clients design, modernize and operate the systems their performance depends on.
+                {about.whoWeAre[0]}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href="/about">About Britech</ButtonLink>
-                <ButtonLink href="/our-work" variant="secondary">
-                  Our work
+                <ButtonLink href="/projects-insights" variant="secondary">
+                  Projects & Insights
                 </ButtonLink>
               </div>
             </div>
@@ -260,9 +253,8 @@ export default async function Home() {
                   <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">
                     <Target className="h-4 w-4" /> Mission
                   </span>
-                  <p className="mt-6 text-2xl font-semibold leading-snug sm:text-[28px]">
-                    To deliver secure and innovative digital systems that transform operations, empower users, and build resilient
-                    institutions.
+                  <p className="mt-6 text-xl font-semibold leading-snug sm:text-2xl">
+                    {about.mission}
                   </p>
                 </div>
               </div>
@@ -275,7 +267,7 @@ export default async function Home() {
                 </span>
                 <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
                   <p className="max-w-sm text-lg font-medium leading-relaxed text-navy-800">
-                    To become Africa’s most trusted digital transformation and cybersecurity solutions provider.
+                    {about.vision.replace(/ by 2030\.$/, ".")}
                   </p>
                   <p className="text-6xl font-extrabold tracking-tight text-navy-900 sm:text-7xl" aria-label="by 2030">
                     2030
@@ -314,7 +306,7 @@ export default async function Home() {
                     </span>
                   ))}
                 </div>
-                <p className="mt-5 text-navy-500">“Run it like you own it” is the mindset every Britech team member brings to client work.</p>
+                <p className="mt-5 text-navy-500">{about.purposeTitle}</p>
               </div>
             </Reveal>
           </div>

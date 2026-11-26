@@ -1,11 +1,10 @@
 import Image from "next/image";
 import { BadgeCheck, BarChart3, Cloud, Cpu, Database, ShieldCheck } from "lucide-react";
 import Icon from "./Icon";
-import { NetworkField, RotatingWord } from "./motion";
+import { NetworkField } from "./motion";
 import { ButtonLink } from "./ui";
 import type { Partner } from "@prisma/client";
-
-const words = ["facilities", "software", "networks", "dashboards", "security"];
+import { practices } from "@/lib/data";
 
 /** Capabilities in orbit, across Britech's three practices. */
 const orbit = [
@@ -108,21 +107,30 @@ export default function Hero({ logos }: { logos: Pick<Partner, "id" | "name" | "
         <div>
           <p className="flex animate-fade-up items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-navy-500">
             <span className="h-px w-10 bg-navy-300" />
-            One Britech. Three practices.
+            Britech Solutions Ltd
           </p>
 
-          <h1 className="mt-6 animate-fade-up text-5xl font-extrabold leading-[1.08] tracking-tight text-navy-900 [animation-delay:100ms] sm:text-6xl lg:text-[68px]">
-            Building smart
+          <h1 className="mt-6 animate-fade-up text-4xl font-extrabold leading-[1.1] tracking-tight text-navy-900 [animation-delay:100ms] sm:text-5xl lg:text-[52px]">
+            Integrated Expertise.
             <br />
-            <RotatingWord words={words} />
+            Innovative Solutions.
             <br />
-            for Africa & beyond.
+            <span className="text-gradient">Sustainable Impact.</span>
           </h1>
 
           <p className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-navy-500 [animation-delay:200ms]">
-            Britech Solutions brings engineering consultancy, digital transformation and business advisory together to design,
-            modernize and operate the physical, digital and organizational systems that performance depends on.
+            We combine digital transformation, engineering, and strategic advisory expertise to help organisations solve complex
+            challenges, improve performance, and build a more resilient future.
           </p>
+
+          <ul className="mt-5 flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-navy-800 [animation-delay:250ms]">
+            {practices.map((p, i) => (
+              <li key={p.slug} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden className="h-4 w-px bg-navy-200" />}
+                {p.title}
+              </li>
+            ))}
+          </ul>
 
           <div className="mt-9 flex animate-fade-up flex-wrap gap-3 [animation-delay:300ms]">
             <ButtonLink href="/contact">Start a Project</ButtonLink>

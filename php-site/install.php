@@ -80,10 +80,8 @@ if (!$installed && $_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         if ($pdo) {
             try {
-                $hasTables = (bool) $pdo->query("SHOW TABLES LIKE 'User'")->fetchColumn();
-                if (!$hasTables) {
-                    run_sql_file($pdo, APP . '/sql/schema.sql');
-                }
+                // Every table uses CREATE TABLE IF NOT EXISTS, so this also adds tables introduced by later versions.
+                run_sql_file($pdo, APP . '/sql/schema.sql');
                 run_sql_file($pdo, APP . '/sql/seed.sql'); // INSERT IGNORE: never overwrites existing content
 
                 $now = gmdate('Y-m-d H:i:s') . '.000';

@@ -20,7 +20,8 @@ $related = array_values(array_filter(array_map(fn ($slug) => find_by_slug(data('
 </section>
 
 <section class="py-16 sm:py-20">
-  <div class="<?= CONTAINER ?> grid gap-6 lg:grid-cols-2">
+  <div class="<?= CONTAINER ?> grid gap-6<?= $ind['challenges'] ? ' lg:grid-cols-2' : '' ?>">
+    <?php if ($ind['challenges']): ?>
     <div class="rounded-3xl border border-navy-100 p-8">
       <h2 class="text-2xl font-bold text-navy-900">Challenges we address</h2>
       <ul class="mt-6 space-y-4">
@@ -29,6 +30,7 @@ $related = array_values(array_filter(array_map(fn ($slug) => find_by_slug(data('
         <?php endforeach; ?>
       </ul>
     </div>
+    <?php endif; ?>
     <div class="rounded-3xl bg-navy-900 p-8 text-white">
       <h2 class="text-2xl font-bold">How Britech helps</h2>
       <ul class="mt-6 space-y-4">

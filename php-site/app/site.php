@@ -11,6 +11,13 @@ function site_page(string $view, array $vars = [], array $meta = []): void
 /** @return bool true if the path was handled */
 function route_site(string $path): bool
 {
+    // Renamed pages keep their old addresses working.
+    $moved = ['/our-work' => '/projects-insights', '/solutions/business-management-consultancy' => '/solutions/consulting-advisory'];
+    if (isset($moved[$path])) {
+        $qs = $_SERVER['QUERY_STRING'] ?? '';
+        redirect($moved[$path] . ($qs !== '' ? '?' . $qs : ''), 301);
+        return true;
+    }
     if ($path === '/') {
         $preview = partner_preview(15);
         site_page('home', [
@@ -41,7 +48,7 @@ function route_site(string $path): bool
     }
 
     if ($path === '/industries') {
-        site_page('industries', [], ['title' => 'Industries', 'description' => 'Sectors Britech Solutions supports with engineering, technology and business consultancy, from hospitality and real estate to government, finance and natural resources.']);
+        site_page('industries', [], ['title' => 'Industries', 'description' => 'Sectors Britech Solutions serves with digital transformation, consulting and advisory, and engineering: government, agriculture, healthcare, development, finance, trade, infrastructure and education.']);
         return true;
     }
     if (preg_match('#^/industries/([a-z0-9-]+)$#', $path, $m)) {
@@ -60,14 +67,14 @@ function route_site(string $path): bool
         return true;
     }
 
-    if ($path === '/our-work') {
+    if ($path === '/projects-insights') {
         $q = qs('q');
         $page = parse_page();
         $sectors = project_sectors();
         $sector = qs('sector', 80);
         $sector = in_array($sector, array_column($sectors, 'name'), true) ? $sector : null;
         $r = projects_page($q ?: null, $sector, $page);
-        site_page('our-work', $r + compact('q', 'page', 'sector', 'sectors'), ['title' => 'Our Work', 'description' => 'Client projects designed and delivered by Britech Solutions.']);
+        site_page('projects-insights', $r + compact('q', 'page', 'sector', 'sectors'), ['title' => 'Projects & Insights', 'description' => 'Project experience, case studies and insights from Britech Solutions across technology, engineering and advisory.']);
         return true;
     }
 
@@ -111,6 +118,25 @@ function route_site(string $path): bool
         return true;
     }
 
+    if ($path === '/privacy') {
+        site_page('privacy', [], ['title' => 'Privacy Policy', 'description' => 'How Britech Solutions Ltd collects, uses, protects and retains personal data under Tanzania’s Personal Data Protection Act, 2022.']);
+        return true;
+    }
+    if ($path === '/newsletter') {
+        $error = null;
+        if (is_post()) {
+            $error = submit_newsletter();
+            if ($error === null) {
+                redirect('/newsletter?ok=1');
+            }
+        }
+        site_page('newsletter', ['ok' => isset($_GET['ok']) && !is_post(), 'error' => $error], ['title' => 'Newsletter', 'noindex' => true]);
+        return true;
+    }
+    if ($path === '/newsletter/unsubscribe') {
+        newsletter_unsubscribe_page();
+        return true;
+    }
     if ($path === '/contact') {
         contact_page();
         return true;
@@ -182,6 +208,12 @@ function submit_inquiry(): ?string
         return 'Please take a moment to complete the form, then send it again.';
     }
 
+    if (input('consent_privacy') !== 'on') {
+        return 'Please confirm that you have read the Privacy Policy.';
+    }
+    $marketing = input('consent_marketing') === 'on';
+    $media = input('consent_media') === 'on';
+
     $d = [
         'firstName' => input_trim('firstName', 200),
         'lastName' => input_trim('lastName', 200),
@@ -233,6 +265,12 @@ function submit_inquiry(): ?string
     $inquiry['phone'] = $d['phone'] ?: null;
     db_insert('Inquiry', $inquiry);
 
+    // Consent log for this enquiry; ticking marketing also subscribes them to the newsletter.
+    record_consents($d['email'], ['PRIVACY' => true, 'MARKETING' => $marketing, 'MEDIA' => $media], 'contact', $ip, $inquiry['id']);
+    if ($marketing) {
+        newsletter_subscribe($d['email'], trim($d['firstName'] . ' ' . $d['lastName']), 'contact', $ip);
+    }
+
     // Email the team. A mail failure never loses the inquiry — it is saved and shown in the admin.
     try {
         send_inquiry_notification($inquiry, site_url() . '/admin/inquiries/' . $inquiry['id']);
@@ -258,7 +296,8 @@ function sitemap(): void
     $add('/solutions', 0.9);
     $add('/industries', 0.8);
     $add('/products', 0.9);
-    $add('/our-work', 0.8);
+    $add('/projects-insights', 0.8);
+    $add('/privacy', 0.3);
     $add('/clients', 0.7);
     $add('/blog', 0.8, 'weekly');
     $add('/contact', 0.8);
@@ -282,4 +321,21 @@ function sitemap(): void
         echo '<url><loc>' . e($u['loc']) . '</loc><lastmod>' . $u['lastmod'] . '</lastmod><changefreq>' . $u['freq'] . '</changefreq><priority>' . $u['priority'] . "</priority></url>\n";
     }
     echo '</urlset>';
+}
+
+/* -------------------------------- newsletter -------------------------------- */
+
+/** Shows the address and asks for a click, so link scanners and previews can’t unsubscribe anyone. */
+function newsletter_unsubscribe_page(): void
+{
+    ensure_newsletter_tables();
+    $token = is_post() ? input('token', 100) : qs('token', 100);
+    $sub = preg_match('/^[a-f0-9]{48}$/', $token) ? row('SELECT * FROM `Subscriber` WHERE token = ?', [$token]) : null;
+    $done = false;
+    if ($sub && is_post() && $sub['unsubscribedAt'] === null) {
+        q('UPDATE `Subscriber` SET unsubscribedAt = ? WHERE id = ?', [now_utc(), $sub['id']]);
+        record_consents($sub['email'], ['MARKETING' => false], 'unsubscribe', client_ip());
+        $done = true;
+    }
+    site_page('unsubscribe', ['sub' => $sub, 'token' => $token, 'done' => $done], ['title' => 'Unsubscribe', 'noindex' => true]);
 }

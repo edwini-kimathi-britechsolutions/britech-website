@@ -65,10 +65,11 @@ function cta(): string
     return '<section class="py-20 sm:py-24"><div class="' . CONTAINER . '">'
         . '<div class="relative overflow-hidden rounded-3xl bg-navy-900 px-6 py-12 sm:px-12 lg:px-16 lg:py-14">'
         . '<div class="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">'
-        . '<div class="max-w-2xl"><h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">Let’s build something brilliant together.</h2>'
-        . '<p class="mt-4 text-lg text-navy-200">Partner with us to design and deliver the digital solutions your organization needs to thrive in a fast-changing world.</p></div>'
+        . '<div class="max-w-2xl"><h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">' . e(data('about')['ctaTitle']) . '</h2>'
+        . '<p class="mt-4 text-lg font-medium text-white">' . e(data('about')['ctaLead']) . '</p>'
+        . '<p class="mt-3 text-navy-200">' . e(data('about')['ctaText']) . '</p></div>'
         . '<div class="flex shrink-0 flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-end">'
-        . button_link('/contact', 'Get in Touch', 'brand')
+        . button_link('/contact', 'Partner with Britech', 'brand')
         . '<a href="' . e(tel_href($phone)) . '" class="inline-flex items-center gap-2 font-medium text-white/80 hover:text-white">' . icon('Phone', 'h-4 w-4 text-white') . ' ' . e($phone) . '</a>'
         . '</div></div></div></div></section>';
 }
@@ -311,4 +312,27 @@ function count_up(string $value, string $class): string
     $target = (float) str_replace(',', '', $m[2]);
     return '<span class="tabular-nums ' . $class . '" data-count="' . e((string) $target) . '" data-prefix="' . e($m[1]) . '" data-suffix="' . e($m[3]) . '">'
         . e($m[1]) . number_format($target) . e($m[3]) . '</span>';
+}
+
+/* -------------------------------- newsletter -------------------------------- */
+
+/** Newsletter sign-up form for dark backgrounds (footer and /newsletter). */
+function newsletter_form(?string $error = null): string
+{
+    $h = '<form method="post" action="/newsletter" data-pending-form class="space-y-3">';
+    if ($error) {
+        $h .= '<p role="alert" class="flex items-start gap-2 rounded-lg bg-red-500/15 px-3 py-2 text-sm text-red-100">' . icon('AlertCircle', 'mt-0.5 h-4 w-4 shrink-0') . ' ' . e($error) . '</p>';
+    }
+    $h .= '<input type="hidden" name="t" value="' . e(form_token()) . '">'
+        . '<div aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
+        . '<div class="flex flex-col gap-2 sm:flex-row">'
+        . '<label class="sr-only" for="newsletter-email">Email address</label>'
+        . '<input id="newsletter-email" name="email" type="email" required maxlength="191" autocomplete="email" placeholder="you@company.com" class="min-w-0 flex-1 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-navy-300 outline-none transition focus:border-white/40 focus:ring-4 focus:ring-white/10">'
+        . '<button type="submit" class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600 disabled:opacity-60">Subscribe</button>'
+        . '</div>'
+        . '<label class="flex items-start gap-2.5 text-xs leading-relaxed text-navy-300">'
+        . '<input type="checkbox" name="consent_marketing" required class="mt-0.5 h-4 w-4 shrink-0 accent-brand-500">'
+        . '<span>' . e(data('consents')['marketing']['text']) . ' <a href="/privacy" class="font-medium text-white underline underline-offset-2">Privacy Policy</a></span>'
+        . '</label></form>';
+    return $h;
 }

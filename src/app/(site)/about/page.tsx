@@ -1,47 +1,35 @@
 import type { Metadata } from "next";
-import CTA from "@/components/CTA";
 import Link from "next/link";
-import { ArrowRight, Eye, Target } from "lucide-react";
+import { ArrowRight, Compass, Eye, Target } from "lucide-react";
+import CTA from "@/components/CTA";
 import Icon from "@/components/Icon";
 import { CountUp } from "@/components/motion";
 import { Container, PageHero, PartnerMarquee, SectionHeading } from "@/components/ui";
-import { engagementProcess, highlights, positioning, practices, servicesIn, stats, values } from "@/lib/data";
+import { about, company, engagementProcess, highlights, positioning, practices, servicesIn, stats, values } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Britech",
-  description: "Britech Solutions Limited is a Tanzania-based multidisciplinary professional services and technology company: engineering, digital transformation and business consultancy.",
+  description:
+    "Britech Solutions Ltd is a multidisciplinary technology, engineering, and consulting firm headquartered in Arusha, Tanzania.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About Britech"
-        title="One Britech. Three practices. Integrated solutions."
-        text="For more than eight years we have helped clients solve real-world challenges, and today we bring engineering, technology and business expertise together in one integrated team."
-      />
+      <PageHero eyebrow="About Britech" title={company.motto} text={`Britech Solutions Ltd is ${company.summary.replace(/^A /, "a ")}`} />
 
+      {/* Who we are */}
       <section className="py-20 sm:py-24">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
+        <Container className="grid gap-14 lg:grid-cols-2 lg:items-start">
           <div>
-            <SectionHeading center={false} eyebrow="Who we are" title="Built for complex, multidisciplinary challenges" />
+            <SectionHeading center={false} eyebrow="Who we are" title="Integrated expertise for complex challenges" />
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-navy-500">
-              <p>
-                Britech Solutions Limited is a Tanzania-based multidisciplinary professional services and technology company. We integrate
-                engineering consultancy, digital transformation and business advisory capabilities to help clients design, modernize and
-                operate the physical, digital and organizational systems on which performance depends.
-              </p>
-              <p>
-                We extend our heartfelt appreciation to every member of the Britech team, our clients, technology partners, and
-                stakeholders. Your trust, support, and collaboration have been the cornerstone of our progress.
-              </p>
-              <p>
-                We have refreshed our brand identity to reflect our future-forward vision: a palette that symbolizes clarity,
-                intelligence, and transformation.
-              </p>
+              {about.whoWeAre.map((p) => (
+                <p key={p.slice(0, 32)}>{p}</p>
+              ))}
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 lg:sticky lg:top-28">
             {stats.map((st) => (
               <div key={st.label} className="bg-white p-8">
                 <CountUp value={st.value} className="block text-4xl font-bold tracking-tight text-navy-900 sm:text-5xl" />
@@ -52,41 +40,35 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Mission / Vision */}
-      <section className="py-20 sm:py-24">
-        <Container className="grid gap-6 md:grid-cols-2">
+      {/* Vision, mission, purpose */}
+      <section className="pb-20 sm:pb-24">
+        <Container className="grid gap-6 lg:grid-cols-3">
           {[
-            {
-              Icon: Target,
-              title: "Our mission",
-              text: "To deliver secure and innovative digital systems that transform operations, empower users, and build resilient institutions.",
-            },
-            {
-              Icon: Eye,
-              title: "Our vision",
-              text: "To become Africa’s most trusted digital transformation and cybersecurity solutions provider by 2030.",
-            },
-          ].map(({ Icon: I, title, text }) => (
-            <div key={title} className="rounded-3xl border border-navy-100 bg-white p-8 sm:p-10">
+            { I: Eye, title: "Our vision", body: [about.vision] },
+            { I: Target, title: "Our mission", body: [about.mission] },
+            { I: Compass, title: "Our purpose", lead: about.purposeTitle, body: about.purpose },
+          ].map(({ I, title, lead, body }) => (
+            <div key={title} className="rounded-3xl border border-navy-100 bg-white p-8">
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy-900">
                 <I className="h-6 w-6" />
               </span>
               <h2 className="mt-5 text-2xl font-bold text-navy-900">{title}</h2>
-              <p className="mt-3 text-lg leading-relaxed text-navy-600">{text}</p>
+              {lead && <p className="mt-3 font-semibold text-navy-800">{lead}</p>}
+              {body.map((p) => (
+                <p key={p.slice(0, 32)} className="mt-3 leading-relaxed text-navy-600">
+                  {p}
+                </p>
+              ))}
             </div>
           ))}
         </Container>
       </section>
 
-      {/* Practices & positioning */}
+      {/* Practices */}
       <section className="border-y border-navy-100 bg-navy-50/50 py-20 sm:py-24">
         <Container>
-          <SectionHeading center={false} eyebrow="Our positioning" title="Physical, digital and business infrastructure" />
-          <div className="mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-navy-500">
-            {positioning.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
-            ))}
-          </div>
+          <SectionHeading center={false} eyebrow="What we do" title="Three practices, one integrated team" />
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-navy-500">{positioning[1]}</p>
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {practices.map((pr) => {
               const list = servicesIn(pr.slug);
@@ -96,11 +78,15 @@ export default function AboutPage() {
                   href={list.length === 1 ? `/solutions/${list[0].slug}` : `/solutions#${pr.slug}`}
                   className="group flex h-full flex-col rounded-2xl border border-navy-100 bg-white p-7 transition hover:border-navy-300 hover:shadow-lg hover:shadow-navy-900/5"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
-                    <Icon name={pr.icon} className="h-6 w-6" />
-                  </span>
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white">
+                      <Icon name={pr.icon} className="h-6 w-6" />
+                    </span>
+                    <span className="text-3xl font-extrabold tracking-tight text-navy-100">{pr.number}</span>
+                  </div>
                   <h3 className="mt-5 text-lg font-semibold text-navy-900">{pr.title}</h3>
-                  <p className="mt-2 flex-1 leading-relaxed text-navy-500">{pr.short}</p>
+                  <p className="mt-1 font-medium text-navy-700">{pr.tagline}</p>
+                  <p className="mt-3 flex-1 leading-relaxed text-navy-500">{pr.short}</p>
                   <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-navy-900">
                     Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
@@ -111,15 +97,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* How we work */}
+      {/* Approach */}
       <section className="py-20 sm:py-24">
         <Container>
-          <SectionHeading
-            center={false}
-            eyebrow="How we work"
-            title="One integrated delivery model"
-            text="Every engagement moves from business goals to assurance, with engineering, technology and operational requirements considered together."
-          />
+          <SectionHeading center={false} eyebrow="Our approach" title={about.approachTitle} text={about.approachIntro} />
           <ol className="mt-12 grid gap-px overflow-hidden rounded-3xl border border-navy-100 bg-navy-100 sm:grid-cols-2 lg:grid-cols-5">
             {engagementProcess.map((step, i) => (
               <li key={step.title} className="bg-white p-7">
@@ -134,10 +115,10 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* At a glance */}
+      {/* Why partner */}
       <section className="border-y border-navy-100 bg-navy-50/50 py-20 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="At a glance" title="What sets Britech apart" />
+          <SectionHeading eyebrow="Why Britech" title="Why partner with Britech?" />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {highlights.map((h) => (
               <div key={h.title} className="rounded-2xl border border-navy-100 bg-white p-7">
@@ -155,8 +136,8 @@ export default function AboutPage() {
       {/* Values */}
       <section className="py-20 sm:py-24">
         <Container>
-          <SectionHeading eyebrow="Our values" title="What we stand for" />
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          <SectionHeading eyebrow="Our core values" title="What we stand for" />
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v) => (
               <div key={v.title} className="border-t-2 border-navy-100 pt-5">
                 <h3 className="text-lg font-semibold text-navy-900">{v.title}</h3>
@@ -167,9 +148,14 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Team */}
+      {/* Commitment + team */}
       <section className="pb-8">
-        <Container>
+        <Container className="space-y-6">
+          <div className="rounded-3xl border border-navy-100 bg-navy-50/60 p-8 sm:p-12">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-500">Our commitment</p>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">{about.commitmentTitle}</h2>
+            <p className="mt-5 max-w-4xl text-lg leading-relaxed text-navy-600">{about.commitment}</p>
+          </div>
           <div className="rounded-3xl bg-navy-900 p-8 sm:p-12">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white">Our team</p>
             <p className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">“Run it like you own it.”</p>

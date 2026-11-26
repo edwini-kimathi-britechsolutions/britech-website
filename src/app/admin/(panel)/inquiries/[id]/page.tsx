@@ -15,6 +15,7 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
   const user = await requireUser(["ADMIN", "EDITOR"]);
   const { id } = await params;
   let inq = await db.inquiry.findUnique({ where: { id } });
+  const consentRows = await db.consent.findMany({ where: { inquiryId: id }, orderBy: { kind: "asc" } });
   if (!inq) notFound();
   // Opening a new inquiry marks it as read.
   if (inq.status === "NEW") inq = await db.inquiry.update({ where: { id }, data: { status: "READ" } });
@@ -118,6 +119,23 @@ export default async function InquiryPage({ params }: { params: Promise<{ id: st
           "No notification email was sent."
         )}
       </p>
+
+      {consentRows.length > 0 && (
+        <div className="mt-6 rounded-2xl border border-navy-100 bg-white p-5">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-navy-500">Consent given with this message</h2>
+          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+            {consentRows.map((c) => (
+              <li key={c.id} className="flex items-center justify-between gap-3 rounded-lg bg-navy-50/70 px-3 py-2">
+                <span className="text-navy-700">{CONSENT_LABEL[c.kind]}</span>
+                <span className={`font-semibold ${c.granted ? "text-navy-900" : "text-navy-400"}`}>{c.granted ? "Yes" : "No"}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-xs text-navy-400">Wording version {consentRows[0].version} · {dateTime(consentRows[0].createdAt)}</p>
+        </div>
+      )}
     </div>
   );
 }
+
+const CONSENT_LABEL = { PRIVACY: "Privacy Policy", MARKETING: "Marketing emails", MEDIA: "Photos & video" } as const;

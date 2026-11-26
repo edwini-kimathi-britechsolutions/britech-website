@@ -12,7 +12,7 @@ $onCircle = function (int $i, int $n): string {
     $a = ($i / $n) * M_PI * 2 - M_PI / 2;
     return sprintf('left:%.4F%%;top:%.4F%%', 50 + 50 * cos($a), 50 + 50 * sin($a));
 };
-$words = ['facilities', 'software', 'networks', 'dashboards', 'security'];
+$about = data('about');
 $heroLogos = hero_logos(5);
 ?>
 <!-- HERO -->
@@ -24,20 +24,19 @@ $heroLogos = hero_logos(5);
 
   <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:grid-cols-2 lg:px-8 lg:pb-24">
     <div>
-      <p class="flex animate-fade-up items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-navy-500"><span class="h-px w-10 bg-navy-300"></span>One Britech. Three practices.</p>
+      <p class="flex animate-fade-up items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] text-navy-500"><span class="h-px w-10 bg-navy-300"></span>Britech Solutions Ltd</p>
 
-      <h1 class="mt-6 animate-fade-up text-5xl font-extrabold leading-[1.08] tracking-tight text-navy-900 [animation-delay:100ms] sm:text-6xl lg:text-[68px]">
-        Building smart<br>
-        <span data-rotating class="relative inline-grid pb-2">
-          <?php foreach ($words as $n => $w): ?>
-          <span data-word<?= $n ? ' aria-hidden="true"' : '' ?> class="text-gradient col-start-1 row-start-1 whitespace-nowrap transition-all duration-500 ease-out <?= $n === 0 ? 'translate-x-0 opacity-100' : '-translate-x-4 opacity-0' ?>"><?= e($w) ?></span>
-          <?php endforeach; ?>
-          <span data-underline aria-hidden="true" class="absolute bottom-0 left-0 h-1.5 w-24 origin-left animate-underline rounded-full bg-brand-500 sm:w-32"></span>
-        </span><br>
-        for Africa &amp; beyond.
+      <h1 class="mt-6 animate-fade-up text-4xl font-extrabold leading-[1.1] tracking-tight text-navy-900 [animation-delay:100ms] sm:text-5xl lg:text-[52px]">
+        Integrated Expertise.<br>Innovative Solutions.<br><span class="text-gradient">Sustainable Impact.</span>
       </h1>
 
-      <p class="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-navy-500 [animation-delay:200ms]">Britech Solutions brings engineering consultancy, digital transformation and business advisory together to design, modernize and operate the physical, digital and organizational systems that performance depends on.</p>
+      <p class="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-navy-500 [animation-delay:200ms]">We combine digital transformation, engineering, and strategic advisory expertise to help organisations solve complex challenges, improve performance, and build a more resilient future.</p>
+
+      <ul class="mt-5 flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-navy-800 [animation-delay:250ms]">
+        <?php foreach (data('practices') as $i => $p): ?>
+        <li class="flex items-center gap-3"><?php if ($i > 0): ?><span aria-hidden="true" class="h-4 w-px bg-navy-200"></span><?php endif; ?><?= e($p['title']) ?></li>
+        <?php endforeach; ?>
+      </ul>
 
       <div class="mt-9 flex animate-fade-up flex-wrap gap-3 [animation-delay:300ms]">
         <?= button_link('/contact', 'Start a Project') ?>
@@ -142,22 +141,23 @@ $heroLogos = hero_logos(5);
 <section class="bg-navy-50/50 py-20 sm:py-28">
   <div class="<?= CONTAINER ?>">
     <div class="grid items-end gap-6 lg:grid-cols-2">
-      <?= section_heading('What we do', 'Three practices, one integrated team', '', false) ?>
-      <p class="text-lg text-navy-500 lg:pb-2">Engineers, technology professionals and business consultants work in coordinated teams, so technical design, technology and operating requirements are considered together.</p>
+      <?= section_heading('What we do', 'Technology. Engineering. Strategic Advisory.', '', false) ?>
+      <p class="text-lg text-navy-500 lg:pb-2">Operating at the intersection of technology, engineering, and strategic advisory, we combine technical expertise, industry knowledge, and innovative thinking to deliver practical, results-oriented solutions.</p>
     </div>
     <div class="mt-12 grid gap-5 lg:grid-cols-3">
-      <?php foreach (data('practices') as $i => $pr): $list = services_in($pr['slug']); $single = count($list) === 1 ? $list[0] : null; ?>
+      <?php foreach (data('practices') as $i => $pr): ?>
       <div data-reveal style="transition-delay:<?= $i * 80 ?>ms">
         <div class="flex h-full flex-col rounded-2xl border border-navy-100 bg-white p-7">
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white"><?= icon($pr['icon'], 'h-6 w-6') ?></span>
+          <div class="flex items-center justify-between">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-white"><?= icon($pr['icon'], 'h-6 w-6') ?></span>
+            <span class="text-3xl font-extrabold tracking-tight text-navy-100"><?= e($pr['number']) ?></span>
+          </div>
           <h3 class="mt-5 text-xl font-semibold text-navy-900"><?= e($pr['title']) ?></h3>
-          <p class="mt-2 text-sm leading-relaxed text-navy-500"><?= e($pr['short']) ?></p>
-          <ul class="mt-5 flex-1 space-y-2 border-t border-navy-100 pt-5 text-sm">
-            <?php if ($single): foreach ($single['features'] as $ft): ?>
-            <li class="font-medium text-navy-700"><?= e($ft['title']) ?></li>
-            <?php endforeach; else: foreach ($list as $sv): ?>
-            <li><a href="/solutions/<?= e($sv['slug']) ?>" class="font-medium text-navy-700 underline-offset-4 hover:text-navy-900 hover:underline"><?= e($sv['title']) ?></a></li>
-            <?php endforeach; endif; ?>
+          <p class="mt-1 font-medium text-navy-700"><?= e($pr['tagline']) ?></p>
+          <ul class="mt-5 flex-1 space-y-2 border-t border-navy-100 pt-5 text-sm text-navy-600">
+            <?php foreach (array_slice($pr['capabilities'], 0, 6) as $c): ?>
+            <li class="flex gap-2"><span aria-hidden="true" class="mt-2 h-1 w-1 shrink-0 rounded-full bg-navy-400"></span><?= e($c) ?></li>
+            <?php endforeach; ?>
           </ul>
           <a href="<?= e(practice_href($pr)) ?>" class="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-navy-900 underline-offset-4 hover:underline">Explore <?= e($pr['title']) ?> <?= icon('ArrowRight', 'h-4 w-4') ?></a>
         </div>
@@ -188,7 +188,7 @@ $heroLogos = hero_logos(5);
   <div class="<?= CONTAINER ?>">
     <div class="grid items-end gap-6 lg:grid-cols-2">
       <?= section_heading('Who we serve', 'Solutions across multiple sectors', '', false) ?>
-      <p class="text-lg text-navy-500 lg:pb-2">We support enterprises, institutions and development programs in <?= count(data('sectors')) ?> sectors, from hospitality and real estate to government, finance and natural resources.</p>
+      <p class="text-lg text-navy-500 lg:pb-2">Our multidisciplinary capabilities enable us to support organisations operating across a range of sectors.</p>
     </div>
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <?php foreach (data('industries') as $i => $ind): ?>
@@ -216,8 +216,8 @@ $heroLogos = hero_logos(5);
 <section class="py-20 sm:py-28">
   <div class="<?= CONTAINER ?>">
     <div class="grid items-end gap-6 lg:grid-cols-2">
-      <?= section_heading('How we work', 'One integrated delivery model', '', false) ?>
-      <p class="text-lg text-navy-500 lg:pb-2">From business goals to assurance, every engagement follows the same accountable path across engineering, technology and operations.</p>
+      <?= section_heading('Our approach', e($about['approachTitle']), '', false) ?>
+      <p class="text-lg text-navy-500 lg:pb-2">Complex organisational and development challenges rarely exist in isolation. Our multidisciplinary approach brings together the appropriate expertise to address them comprehensively.</p>
     </div>
     <ol class="relative mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
       <span aria-hidden="true" class="absolute left-5 right-5 top-5 hidden h-px bg-gradient-to-r from-brand-400 via-navy-200 to-navy-100 lg:block"></span>
@@ -266,12 +266,12 @@ $heroLogos = hero_logos(5);
 <section class="py-20 sm:py-28">
   <div class="<?= CONTAINER ?>">
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7"><?= section_heading('Who we are', 'Built for complex, multidisciplinary challenges', '', false) ?></div>
+      <div class="lg:col-span-7"><?= section_heading('Who we are', 'Transforming complex challenges into sustainable solutions', '', false) ?></div>
       <div class="lg:col-span-5">
-        <p class="text-lg leading-relaxed text-navy-500">Britech Solutions Limited is a Tanzania-based multidisciplinary professional services and technology company in Arusha. For more than eight years we have helped clients design, modernize and operate the systems their performance depends on.</p>
+        <p class="text-lg leading-relaxed text-navy-500"><?= e($about['whoWeAre'][0]) ?></p>
         <div class="mt-6 flex flex-wrap gap-3">
           <?= button_link('/about', 'About Britech') ?>
-          <?= button_link('/our-work', 'Our work', 'secondary') ?>
+          <?= button_link('/projects-insights', 'Projects & Insights', 'secondary') ?>
         </div>
       </div>
     </div>
@@ -282,7 +282,7 @@ $heroLogos = hero_logos(5);
           <div class="bg-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom_left,black,transparent_70%)]"></div>
           <div class="relative">
             <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white"><?= icon('Target', 'h-4 w-4') ?> Mission</span>
-            <p class="mt-6 text-2xl font-semibold leading-snug sm:text-[28px]">To deliver secure and innovative digital systems that transform operations, empower users, and build resilient institutions.</p>
+            <p class="mt-6 text-xl font-semibold leading-snug sm:text-2xl"><?= e($about['mission']) ?></p>
           </div>
         </div>
       </div>
@@ -291,7 +291,7 @@ $heroLogos = hero_logos(5);
         <div class="flex h-full flex-col justify-between gap-6 rounded-3xl border border-navy-100 bg-navy-50 p-8 sm:p-10">
           <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-navy-500"><?= icon('Eye', 'h-4 w-4') ?> Vision</span>
           <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-            <p class="max-w-sm text-lg font-medium leading-relaxed text-navy-800">To become Africa’s most trusted digital transformation and cybersecurity solutions provider.</p>
+            <p class="max-w-sm text-lg font-medium leading-relaxed text-navy-800"><?= e(preg_replace('/ by 2030\.$/', '.', $about['vision'])) ?></p>
             <p class="text-6xl font-extrabold tracking-tight text-navy-900 sm:text-7xl" aria-label="by 2030">2030</p>
           </div>
         </div>
@@ -317,7 +317,7 @@ $heroLogos = hero_logos(5);
             <span class="rounded-full border border-navy-200 px-4 py-1.5 text-sm font-medium text-navy-700"><?= e($v['title']) ?></span>
             <?php endforeach; ?>
           </div>
-          <p class="mt-5 text-navy-500">“Run it like you own it” is the mindset every Britech team member brings to client work.</p>
+          <p class="mt-5 text-navy-500"><?= e($about['purposeTitle']) ?></p>
         </div>
       </div>
     </div>

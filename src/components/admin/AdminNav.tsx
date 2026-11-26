@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Briefcase, FileText, Handshake, Inbox, LayoutDashboard, MessageSquareQuote, Settings, UserCircle, Users } from "lucide-react";
+import { Briefcase, FileText, Handshake, Inbox, LayoutDashboard, Mail, MessageSquareQuote, Settings, UserCircle, Users } from "lucide-react";
 import type { Role } from "@prisma/client";
 
 const items = [
   { href: "/admin", label: "Dashboard", Icon: LayoutDashboard, roles: ["ADMIN", "EDITOR", "AUTHOR"] },
   { href: "/admin/inquiries", label: "Inquiries", Icon: Inbox, roles: ["ADMIN", "EDITOR"] },
+  { href: "/admin/subscribers", label: "Subscribers", Icon: Mail, roles: ["ADMIN", "EDITOR"] },
   { href: "/admin/posts", label: "Blog posts", Icon: FileText, roles: ["ADMIN", "EDITOR", "AUTHOR"] },
   { href: "/admin/projects", label: "Projects & products", Icon: Briefcase, roles: ["ADMIN", "EDITOR"] },
   { href: "/admin/partners", label: "Clients & partners", Icon: Handshake, roles: ["ADMIN", "EDITOR"] },

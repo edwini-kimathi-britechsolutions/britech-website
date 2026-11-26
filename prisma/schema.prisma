@@ -8,7 +8,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider          = "mysql"
   url               = env("DATABASE_URL")
   // Dev only (prisma migrate dev). Not needed in production, which uses `prisma migrate deploy`.
   shadowDatabaseUrl = env("SHADOW_DATABASE_URL")
@@ -179,4 +179,40 @@ model Testimonial {
   updatedAt    DateTime @updatedAt
 
   @@index([active, sortOrder])
+}
+
+/// Newsletter sign-ups. One row per email; unsubscribing keeps the row (unsubscribedAt set) as a record.
+model Subscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique @db.VarChar(191)
+  name           String?   @db.VarChar(120)
+  source         String    @db.VarChar(40) // where they signed up: "footer", "contact"
+  token          String    @unique @db.VarChar(64) // secret for the unsubscribe link
+  ip             String?   @db.VarChar(64)
+  createdAt      DateTime  @default(now())
+  unsubscribedAt DateTime?
+
+  @@index([unsubscribedAt, createdAt])
+}
+
+enum ConsentKind {
+  PRIVACY
+  MARKETING
+  MEDIA
+}
+
+/// Consent log: what someone agreed (or declined), when, where, and under which wording version.
+model Consent {
+  id        Int         @id @default(autoincrement())
+  email     String      @db.VarChar(191)
+  kind      ConsentKind
+  granted   Boolean
+  source    String      @db.VarChar(40) // "contact", "newsletter", "unsubscribe"
+  inquiryId String?     @db.VarChar(191)
+  version   String      @db.VarChar(20)
+  ip        String?     @db.VarChar(64)
+  createdAt DateTime    @default(now())
+
+  @@index([email, kind, createdAt])
+  @@index([inquiryId])
 }

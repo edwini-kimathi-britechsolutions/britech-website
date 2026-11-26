@@ -39,7 +39,7 @@ $nav = [
     ['/about', 'About', false],
     ['/solutions', 'Solutions', true],
     ['/industries', 'Industries', false],
-    ['/our-work', 'Our Work', false],
+    ['/projects-insights', 'Projects & Insights', false],
     ['/blog', 'Blog', false],
     ['/contact', 'Contact', false],
 ];
@@ -52,6 +52,7 @@ $navCls = fn (string $href) => $isActive($href) ? 'bg-navy-50 text-navy-900 ring
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($fullTitle) ?></title>
 <meta name="description" content="<?= e($description) ?>">
+<?php if (!empty($meta['noindex'])): ?><meta name="robots" content="noindex"><?php endif; ?>
 <link rel="canonical" href="<?= e($canonical) ?>">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/images/mark.png" type="image/png">
@@ -95,7 +96,7 @@ $navCls = fn (string $href) => $isActive($href) ? 'bg-navy-50 text-navy-900 ring
       <?php foreach ($nav as [$href, $label, $mega]): ?>
         <?php if ($mega): ?>
         <div class="group flex items-center self-stretch">
-          <a href="<?= $href ?>" class="flex items-center gap-1 rounded-full px-2.5 py-2 text-[15px] font-medium transition xl:px-4 <?= $navCls($href) ?>"><?= e($label) ?><?= icon('ChevronDown', 'h-4 w-4 transition group-hover:rotate-180') ?></a>
+          <a href="<?= $href ?>" class="flex items-center gap-1 rounded-full px-2 py-2 text-[15px] font-medium transition xl:px-3.5 <?= $navCls($href) ?>"><?= e($label) ?><?= icon('ChevronDown', 'h-4 w-4 transition group-hover:rotate-180') ?></a>
           <?php /* Anchored to the sticky header, centred on the page */ ?>
           <div class="invisible absolute inset-x-0 top-full opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
             <div class="mx-auto max-w-5xl px-4">
@@ -130,7 +131,7 @@ $navCls = fn (string $href) => $isActive($href) ? 'bg-navy-50 text-navy-900 ring
           </div>
         </div>
         <?php else: ?>
-        <a href="<?= $href ?>" class="rounded-full px-2.5 py-2 text-[15px] font-medium transition xl:px-4 <?= $navCls($href) ?>"><?= e($label) ?></a>
+        <a href="<?= $href ?>" class="rounded-full px-2 py-2 text-[15px] font-medium transition xl:px-3.5 <?= $navCls($href) ?>"><?= e($label) ?></a>
         <?php endif; ?>
       <?php endforeach; ?>
     </nav>
@@ -176,6 +177,14 @@ $phones = array_filter([$s['phone1'], $s['phone2']]);
 ?>
 <footer class="relative overflow-hidden bg-navy-950 text-navy-200">
   <div class="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+    <div id="newsletter" class="mb-14 grid scroll-mt-24 gap-6 rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-8 lg:grid-cols-2 lg:items-center">
+      <div>
+        <h3 class="text-lg font-semibold text-white">Stay informed</h3>
+        <p class="mt-2 max-w-md text-sm leading-relaxed text-navy-300">Company news, project insights, service updates and event invitations from Britech Solutions.</p>
+      </div>
+      <?= newsletter_form() ?>
+    </div>
+
     <div class="grid gap-12 lg:grid-cols-12">
       <div class="lg:col-span-3">
         <img src="/images/logo-white.svg" alt="Britech Solutions" width="150" height="54" loading="lazy" class="h-12 w-auto">
@@ -202,7 +211,7 @@ $phones = array_filter([$s['phone1'], $s['phone2']]);
       <div class="lg:col-span-2">
         <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Company</h3>
         <ul class="mt-5 space-y-3">
-          <?php foreach ([['/about', 'About Britech'], ['/industries', 'Industries'], ['/our-work', 'Our Work'], ['/clients', 'Clients & Partners'], ['/blog', 'Blog'], ['/contact', 'Contact']] as [$href, $label]): ?>
+          <?php foreach ([['/about', 'About Britech'], ['/industries', 'Industries'], ['/projects-insights', 'Projects & Insights'], ['/clients', 'Clients & Partners'], ['/blog', 'Blog'], ['/contact', 'Contact']] as [$href, $label]): ?>
           <li><a href="<?= $href ?>" class="transition hover:text-white"><?= e($label) ?></a></li>
           <?php endforeach; ?>
         </ul>
@@ -221,7 +230,7 @@ $phones = array_filter([$s['phone1'], $s['phone2']]);
     </div>
 
     <div class="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-navy-400 sm:flex-row">
-      <p>© <?= date('Y') ?> <?= e(data('company')['legalName']) ?>. All rights reserved.</p>
+      <p>© <?= date('Y') ?> <?= e(data('company')['legalName']) ?>. All rights reserved. · <a href="/privacy" class="hover:text-white">Privacy Policy</a></p>
       <p class="font-medium text-navy-300"><?= e($company['tagline']) ?></p>
     </div>
   </div>

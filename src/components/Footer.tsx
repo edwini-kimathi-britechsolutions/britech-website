@@ -4,6 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { company, practices, servicesIn, telHref } from "@/lib/data";
 import { getSettings } from "@/lib/content";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, XIcon } from "./Icon";
+import NewsletterForm from "./NewsletterForm";
 
 export default async function Footer() {
   const settings = await getSettings();
@@ -19,6 +20,17 @@ export default async function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-950 text-navy-200">
       <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+        {/* Newsletter */}
+        <div id="newsletter" className="mb-14 grid scroll-mt-24 gap-6 rounded-2xl bg-white/[0.04] p-6 ring-1 ring-white/10 sm:p-8 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h3 className="text-lg font-semibold text-white">Stay informed</h3>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-navy-300">
+              Company news, project insights, service updates and event invitations from Britech Solutions.
+            </p>
+          </div>
+          <NewsletterForm />
+        </div>
+
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Image src="/images/logo-white.svg" alt="Britech Solutions" width={150} height={54} unoptimized className="h-12 w-auto" />
@@ -70,7 +82,7 @@ export default async function Footer() {
               {[
                 ["/about", "About Britech"],
                 ["/industries", "Industries"],
-                ["/our-work", "Our Work"],
+                ["/projects-insights", "Projects & Insights"],
                 ["/clients", "Clients & Partners"],
                 ["/blog", "Blog"],
                 ["/contact", "Contact"],
@@ -110,7 +122,12 @@ export default async function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-sm text-navy-400 sm:flex-row">
-          <p>© {new Date().getFullYear()} {company.legalName}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {company.legalName}. All rights reserved. ·{" "}
+            <Link href="/privacy" className="hover:text-white">
+              Privacy Policy
+            </Link>
+          </p>
           <p className="font-medium text-navy-300">{company.tagline}</p>
         </div>
       </div>

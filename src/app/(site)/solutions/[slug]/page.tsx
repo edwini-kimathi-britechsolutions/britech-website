@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import CTA from "@/components/CTA";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CheckCircle2, FileCheck2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, FileCheck2 } from "lucide-react";
 import Icon from "@/components/Icon";
 import { Container, Eyebrow } from "@/components/ui";
-import { contactForSolution, practices, serviceProcess, services } from "@/lib/data";
+import { contactForSolution, practices, serviceProcess, services, servicesIn } from "@/lib/data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,6 +29,8 @@ export default async function ServicePage({ params }: Props) {
     ...services.filter((s) => s.slug !== slug && s.practice !== service.practice),
   ].slice(0, 3);
   const practice = practices.find((p) => p.slug === service.practice);
+  // Engineering and Consulting have one page each, so that page carries the practice's full capability list.
+  const showCapabilities = practice && servicesIn(practice.slug).length === 1;
   const delivery = serviceProcess[slug];
 
   return (
@@ -72,9 +74,25 @@ export default async function ServicePage({ params }: Props) {
         </Container>
       </section>
 
+      {showCapabilities && practice && (
+        <section className="pb-16 sm:pb-20">
+          <Container>
+            <h2 className="text-3xl font-bold tracking-tight text-navy-900">Our capabilities</h2>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {practice.capabilities.map((c) => (
+                <li key={c} className="flex gap-3 rounded-xl border border-navy-100 bg-white p-4 text-sm font-medium text-navy-800">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-navy-900" /> {c}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-3xl leading-relaxed text-navy-600">{practice.closing}</p>
+          </Container>
+        </section>
+      )}
+
       <section className="border-y border-navy-100 bg-navy-50/40 py-16 sm:py-20">
         <Container>
-          <h2 className="text-3xl font-bold tracking-tight text-navy-900">What we deliver</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-navy-900">{showCapabilities ? "Areas of expertise" : "What we deliver"}</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.features.map((f) => (
               <div key={f.title} className="rounded-2xl border border-navy-100 bg-white p-6">

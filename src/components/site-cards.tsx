@@ -97,7 +97,7 @@ export function ProjectCard({ project, compact = false }: { project: Project; co
       )}
       <div className="mt-auto pt-6">
         {compact ? (
-          <Link href={`/our-work#${project.slug}`} className="inline-flex items-center gap-1 text-sm font-semibold text-navy-900">
+          <Link href={`/projects-insights#${project.slug}`} className="inline-flex items-center gap-1 text-sm font-semibold text-navy-900">
             View project <ArrowRight className="h-4 w-4" />
           </Link>
         ) : (

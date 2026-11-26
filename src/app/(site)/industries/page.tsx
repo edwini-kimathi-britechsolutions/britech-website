@@ -5,11 +5,11 @@ import { ArrowRight } from "lucide-react";
 import Icon from "@/components/Icon";
 import { Reveal } from "@/components/motion";
 import { Container, PageHero } from "@/components/ui";
-import { industries, sectors } from "@/lib/data";
+import { industries } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Industries",
-  description: "Sectors Britech Solutions supports with engineering, technology and business consultancy, from hospitality and real estate to government, finance and natural resources.",
+  description: "Sectors Britech Solutions serves with digital transformation, consulting and advisory, and engineering: government, agriculture, healthcare, development, finance, trade, infrastructure and education.",
 };
 
 export default function IndustriesPage() {
@@ -17,22 +17,10 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="Industries"
-        title="Expertise for the sectors that shape Africa"
-        text="We bring engineering, technology and business expertise to enterprises, institutions and development programs across these sectors."
+        title="Industries and sectors we serve"
+        text="Our multidisciplinary capabilities enable us to support organisations operating across a range of sectors."
       />
-      <section className="pt-16 sm:pt-20">
-        <Container>
-          <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-navy-500">Sectors we support</h2>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {sectors.map((s) => (
-              <li key={s} className="rounded-full border border-navy-200 bg-white px-4 py-2 text-sm font-medium text-navy-700">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-      <section className="py-12 sm:py-16">
+      <section className="py-20 sm:py-24">
         <Container className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {industries.map((ind, i) => (
             <Reveal key={ind.slug} delay={(i % 3) * 80}>

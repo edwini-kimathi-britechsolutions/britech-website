@@ -67,4 +67,5 @@ require APP . '/lib/content.php';
 require APP . '/lib/sanitize.php';
 require APP . '/lib/mail.php';
 require APP . '/lib/uploads.php';
+require APP . '/lib/newsletter.php';
 require APP . '/views/components.php';

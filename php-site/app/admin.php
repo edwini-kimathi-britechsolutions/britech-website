@@ -45,6 +45,8 @@ function route_admin(string $path): bool
         '#^/admin/upload$#' => 'admin_upload',
         '#^/admin/inquiries$#' => 'admin_inquiries',
         '#^/admin/inquiries/(c?[a-z0-9]+)$#' => 'admin_inquiry',
+        '#^/admin/subscribers$#' => 'admin_subscribers',
+        '#^/admin/subscribers/export$#' => 'admin_subscribers_export',
         '#^/admin/posts$#' => 'admin_posts',
         '#^/admin/posts/delete$#' => 'admin_post_delete',
         '#^/admin/posts/(new|c?[a-z0-9]+)$#' => 'admin_post_edit',
@@ -266,7 +268,78 @@ function admin_inquiry(array $user, string $id): void
         q("UPDATE `Inquiry` SET status = 'READ' WHERE id = ?", [$id]);
         $inq['status'] = 'READ';
     }
-    admin_page('Inquiry', render('admin/inquiry', ['inq' => $inq, 'user' => $user]), $user);
+    ensure_newsletter_tables();
+    $consents = rows('SELECT * FROM `Consent` WHERE inquiryId = ? ORDER BY kind ASC', [$id]);
+    admin_page('Inquiry', render('admin/inquiry', ['inq' => $inq, 'user' => $user, 'consents' => $consents]), $user);
+}
+
+/* ================================ subscribers ================================ */
+
+function admin_subscribers(array $user): void
+{
+    require_user(EDITORS);
+    ensure_newsletter_tables();
+    $view = qs('view') === 'unsubscribed' ? 'unsubscribed' : null;
+    $q = qs('q');
+    $page = parse_page();
+    $size = 50;
+
+    $where = $view ? 'unsubscribedAt IS NOT NULL' : 'unsubscribedAt IS NULL';
+    $params = [];
+    if ($q !== '') {
+        $where .= ' AND (email LIKE :q1 OR name LIKE :q2)';
+        $params = ['q1' => like($q), 'q2' => like($q)];
+    }
+    $total = (int) val("SELECT COUNT(*) FROM `Subscriber` WHERE {$where}", $params);
+    $offset = ($page - 1) * $size;
+    $list = rows("SELECT * FROM `Subscriber` WHERE {$where} ORDER BY createdAt DESC LIMIT {$offset}, {$size}", $params);
+    $active = (int) val('SELECT COUNT(*) FROM `Subscriber` WHERE unsubscribedAt IS NULL');
+    $gone = (int) val('SELECT COUNT(*) FROM `Subscriber` WHERE unsubscribedAt IS NOT NULL');
+
+    $h = page_title('Newsletter subscribers', 'People who signed up in the website footer or ticked marketing consent on the contact form.',
+        '<a href="/admin/subscribers/export" class="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800">' . icon('ArrowUpRight', 'h-4 w-4') . ' Export active (CSV)</a>');
+    $h .= '<p class="mb-6 rounded-lg bg-navy-50 px-4 py-3 text-sm text-navy-600">The CSV includes each person’s unsubscribe link. Put it in every newsletter you send, so people can opt out with one click.</p>';
+    $h .= '<div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">'
+        . filter_chips('/admin/subscribers', 'view', $view, [['label' => 'Active', 'count' => $active], ['label' => 'Unsubscribed', 'value' => 'unsubscribed', 'count' => $gone]], ['q' => $q])
+        . search_form('/admin/subscribers', $q, ['view' => $view], 'Search email or name') . '</div>';
+    if (!$list) {
+        $h .= empty_state($q !== '' ? 'No subscribers match your search' : 'No subscribers yet', '', $q !== '' ? '/admin/subscribers' : '');
+    } else {
+        $h .= '<div class="overflow-x-auto rounded-2xl border border-navy-100 bg-white"><table class="w-full text-left text-sm">'
+            . '<thead class="border-b border-navy-100 bg-navy-50/60 text-xs uppercase tracking-wider text-navy-500"><tr>'
+            . '<th class="px-5 py-3 font-semibold">Email</th><th class="px-5 py-3 font-semibold">Name</th><th class="px-5 py-3 font-semibold">Source</th><th class="px-5 py-3 font-semibold">Subscribed</th>'
+            . ($view ? '<th class="px-5 py-3 font-semibold">Unsubscribed</th>' : '') . '</tr></thead><tbody class="divide-y divide-navy-100">';
+        foreach ($list as $r) {
+            $h .= '<tr><td class="px-5 py-3 font-medium text-navy-900">' . e($r['email']) . '</td>'
+                . '<td class="px-5 py-3 text-navy-600">' . e($r['name'] ?? 'Not provided') . '</td>'
+                . '<td class="px-5 py-3 capitalize text-navy-600">' . e($r['source']) . '</td>'
+                . '<td class="px-5 py-3 text-navy-600">' . e(format_date($r['createdAt'])) . '</td>'
+                . ($view ? '<td class="px-5 py-3 text-navy-600">' . e($r['unsubscribedAt'] ? format_date($r['unsubscribedAt']) : '') . '</td>' : '') . '</tr>';
+        }
+        $h .= '</tbody></table></div>';
+    }
+    $h .= pagination('/admin/subscribers', ['view' => $view, 'q' => $q], $page, page_count($total, $size), $total, $size, 'subscribers');
+    admin_page('Subscribers', $h, $user);
+}
+
+/** CSV of active subscribers, with each person's unsubscribe link (for the newsletter tool). */
+function admin_subscribers_export(array $user): void
+{
+    require_user(EDITORS);
+    ensure_newsletter_tables();
+    $rows = rows('SELECT * FROM `Subscriber` WHERE unsubscribedAt IS NULL ORDER BY createdAt ASC');
+    // Quote every cell; prefix cells that start with =,+,-,@ so spreadsheets don't run them as formulas.
+    $cell = fn (string $v) => '"' . str_replace('"', '""', preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v) . '"';
+    $lines = [implode(',', array_map($cell, ['email', 'name', 'source', 'subscribed_at', 'unsubscribe_url']))];
+    foreach ($rows as $r) {
+        $at = gmdate('Y-m-d\TH:i:s\Z', strtotime($r['createdAt'] . ' UTC'));
+        $lines[] = implode(',', array_map($cell, [$r['email'], (string) ($r['name'] ?? ''), $r['source'], $at, unsubscribe_url($r['token'])]));
+    }
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename="britech-subscribers-' . gmdate('Y-m-d') . '.csv"');
+    header('Cache-Control: no-store');
+    echo "\xEF\xBB\xBF" . implode("\r\n", $lines) . "\r\n";
+    exit;
 }
 
 /* =================================== posts =================================== */
@@ -498,7 +571,7 @@ function admin_projects(array $user): void
     $offset = ($page - 1) * $size;
     $list = rows("SELECT * FROM `Project` WHERE {$where} ORDER BY sortOrder ASC, name ASC LIMIT {$offset}, {$size}", $params);
 
-    $h = page_title('Projects & products', 'Client work appears on Our Work. Projects marked “Show as a Britech product” appear on Products instead.', add_button('/admin/projects/new', 'Add project'));
+    $h = page_title('Projects & products', 'Client work appears on Projects & Insights. Projects marked “Show as a Britech product” appear on Products instead.', add_button('/admin/projects/new', 'Add project'));
     if (isset($_GET['saved'])) {
         $h .= notice('Project saved.');
     }
@@ -625,14 +698,14 @@ function admin_project_edit(array $user, string $id): void
         . field('Website', text_input('url', old($old, $p, 'url'), ['placeholder' => 'https://']))
         . field('Sector', text_input('sector', old($old, $p, 'sector'), ['placeholder' => 'e.g. Agriculture']))
         . '</div>'
-        . field('Web address', text_input('slug', old($old, $p, 'slug')), 'Used for links like /our-work#address (or /products#address for products). Leave empty to create it from the name.')
+        . field('Web address', text_input('slug', old($old, $p, 'slug')), 'Used for links like /projects-insights#address (or /products#address for products). Leave empty to create it from the name.')
         . image_field('logo', 'Logo', old($old, $p, 'logo'), 'PNG with transparent background works best.')
         . '<div class="grid gap-5 sm:grid-cols-2">'
         . field('Display order', text_input('sortOrder', (string) old($old, $p, 'sortOrder', 0), ['type' => 'number', 'min' => '0', 'max' => '999']), 'Lower numbers show first.')
         . '<div class="self-end pb-3">' . checkbox('published', old_checked($old, $p, 'published', true), 'Show on website') . '</div>'
         . '</div>'
         . '<label class="flex items-start gap-2 rounded-lg bg-navy-50/70 p-3 text-sm text-navy-700"><input type="checkbox" name="isProduct"' . (old_checked($old, $p, 'isProduct', false) ? ' checked' : '') . ' class="mt-0.5 h-4 w-4 accent-brand-600">'
-        . '<span><span class="font-medium text-navy-900">Show as a Britech product</span><span class="block text-xs text-navy-500">Lists it on the Products page and the home page product tabs instead of Our Work. Leave off for client work.</span></span></label>'
+        . '<span><span class="font-medium text-navy-900">Show as a Britech product</span><span class="block text-xs text-navy-500">Lists it on the Products page and the home page product tabs instead of Projects & Insights. Leave off for client work.</span></span></label>'
         . submit_button('Save project') . '</form>';
 
     $del = $project ? '<form method="post">' . csrf_field() . '<input type="hidden" name="action" value="delete">' . confirm_submit('Delete ' . $project['name'] . '?', icon('Trash2', 'h-4 w-4') . ' Delete') . '</form>' : '';

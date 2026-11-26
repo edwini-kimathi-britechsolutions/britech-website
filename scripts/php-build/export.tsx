@@ -13,10 +13,10 @@ const out = process.argv[2];
 if (!out) throw new Error("usage: export.tsx <out-dir>");
 
 /* ------------------------------- data ------------------------------- */
-const { company, practices, services, stats, highlights, values, partners, serviceProcess, engagementProcess, sectors, positioning, industries, INQUIRY_SERVICES } = data;
+const { company, practices, services, stats, highlights, values, about, partners, serviceProcess, engagementProcess, positioning, industries, privacyPolicy, consents, INQUIRY_SERVICES } = data;
 writeFileSync(
   `${out}/data.json`,
-  JSON.stringify({ company, practices, services, stats, highlights, values, partners, serviceProcess, engagementProcess, sectors, positioning, industries, inquiryServices: INQUIRY_SERVICES }, null, 2)
+  JSON.stringify({ company, practices, services, stats, highlights, values, partners, serviceProcess, engagementProcess, positioning, industries, privacyPolicy, consents, about, inquiryServices: INQUIRY_SERVICES }, null, 2)
 );
 
 /* ------------------------------- icons ------------------------------ */

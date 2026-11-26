@@ -40,6 +40,13 @@ const nextConfig: NextConfig = {
     // Long blog posts are sent through server actions; the default limit is 1 MB.
     serverActions: { bodySizeLimit: "2mb" },
   },
+  // Renamed pages keep their old addresses working (permanent redirects).
+  async redirects() {
+    return [
+      { source: "/our-work", destination: "/projects-insights", permanent: true },
+      { source: "/solutions/business-management-consultancy", destination: "/solutions/consulting-advisory", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

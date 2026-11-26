@@ -89,6 +89,16 @@ $v = fn (string $k) => e($old[$k] ?? '');
           <span class="mb-1.5 block text-sm font-medium text-navy-700">Message</span>
           <textarea name="message" required minlength="10" maxlength="5000" rows="5" class="<?= $input ?>" placeholder="Tell us about your project…"><?= $v('message') ?></textarea>
         </label>
+        <fieldset class="space-y-3 rounded-xl border border-navy-100 bg-navy-50/50 p-5 sm:col-span-2">
+          <legend class="px-1 text-sm font-semibold text-navy-900">Privacy acknowledgement &amp; consent</legend>
+          <?php foreach ([['consent_privacy', 'privacy', true], ['consent_marketing', 'marketing', false], ['consent_media', 'media', false]] as [$name, $kind, $required]): $c = data('consents')[$kind]; ?>
+          <label class="flex items-start gap-3 text-sm leading-relaxed text-navy-600">
+            <input type="checkbox" name="<?= $name ?>"<?= $required ? ' required' : '' ?><?= ($old[$name] ?? '') === 'on' ? ' checked' : '' ?> class="mt-1 h-4 w-4 shrink-0 accent-brand-500">
+            <span><span class="block font-semibold text-navy-900"><?= e($c['label']) ?></span><?= e($c['text']) ?></span>
+          </label>
+          <?php endforeach; ?>
+          <p class="text-xs text-navy-500">Read our <a href="/privacy" target="_blank" class="font-medium text-navy-900 underline underline-offset-2">Privacy Policy</a>.</p>
+        </fieldset>
         <div class="sm:col-span-2">
           <button type="submit" data-pending-label="Sending…" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-navy-900 px-6 py-3.5 font-semibold text-white shadow-lg shadow-navy-900/20 transition hover:bg-navy-800 disabled:opacity-60 sm:w-auto">
             <?= icon('Send', 'h-4 w-4') ?> <span>Send Message</span>
